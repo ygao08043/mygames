@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "build":  "v1.21.0",
-    "generatedAt":  "2026-11-29T09:56:46.3448256+08:00",
+    "generatedAt":  "2026-11-29T17:37:08.9378343+08:00",
     "source":  {
                    "provider":  "Playnite GameActivity",
                    "fields":  [
@@ -15,15 +15,15 @@
     "analyticsStart":  "2026-03-01",
     "coverageStart":  "2026-03-01",
     "coverageEnd":  "2026-11-29",
-    "sessionCount":  1960,
+    "sessionCount":  1962,
     "syntheticSessionCount":  4,
     "currentMonth":  "2026-11",
     "currentYear":  "2026",
     "totals":  {
-                   "recordedSeconds":  4302394,
-                   "last7DaysSeconds":  114832,
-                   "currentMonthSeconds":  409343,
-                   "currentYearSeconds":  4302394,
+                   "recordedSeconds":  4304581,
+                   "last7DaysSeconds":  117019,
+                   "currentMonthSeconds":  411530,
+                   "currentYearSeconds":  4304581,
                    "activeDays":  273
                },
     "daily":  [
@@ -1121,7 +1121,7 @@
                   },
                   {
                       "date":  "2026-11-29",
-                      "seconds":  11976
+                      "seconds":  14163
                   }
               ],
     "weekly":  [
@@ -1323,7 +1323,7 @@
                    {
                        "start":  "2026-11-23",
                        "label":  "11/23",
-                       "seconds":  114832
+                       "seconds":  117019
                    }
                ],
     "monthly":  [
@@ -1370,7 +1370,7 @@
                     {
                         "month":  "2026-11",
                         "label":  "26/11",
-                        "seconds":  409343
+                        "seconds":  411530
                     }
                 ],
     "hourly":  [
@@ -1416,7 +1416,7 @@
                    },
                    {
                        "hour":  10,
-                       "seconds":  73994
+                       "seconds":  76181
                    },
                    {
                        "hour":  11,
@@ -1505,7 +1505,7 @@
                     {
                         "day":  6,
                         "label":  "周日",
-                        "seconds":  659595
+                        "seconds":  661782
                     }
                 ],
     "distributionMonths":  [
@@ -1555,7 +1555,7 @@
                                                   },
                                                   {
                                                       "hour":  10,
-                                                      "seconds":  8022
+                                                      "seconds":  10209
                                                   },
                                                   {
                                                       "hour":  11,
@@ -1644,7 +1644,7 @@
                                                    {
                                                        "day":  6,
                                                        "label":  "周日",
-                                                       "seconds":  53658
+                                                       "seconds":  55845
                                                    }
                                                ]
                                },
@@ -2780,7 +2780,7 @@
                            {
                                "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
                                "name":  "osu!",
-                               "seconds":  9881
+                               "seconds":  12068
                            },
                            {
                                "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
@@ -2827,7 +2827,7 @@
                               {
                                   "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
                                   "name":  "osu!",
-                                  "seconds":  54916
+                                  "seconds":  57103
                               },
                               {
                                   "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
@@ -2924,7 +2924,7 @@
                              {
                                  "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
                                  "name":  "osu!",
-                                 "seconds":  77759
+                                 "seconds":  79946
                              },
                              {
                                  "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
@@ -3564,7 +3564,7 @@
                                            {
                                                "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
                                                "name":  "osu!",
-                                               "seconds":  54916
+                                               "seconds":  57103
                                            },
                                            {
                                                "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
@@ -3616,6 +3616,12 @@
                      ],
     "lastPlayedGames":  [
                             {
+                                "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                                "name":  "osu!",
+                                "date":  "2026-11-29",
+                                "lastPlayed":  "2026-11-29T10:38:41.0000000"
+                            },
+                            {
                                 "id":  "b730c4a7-1f2f-4ec7-aca4-f1df509d18fe",
                                 "name":  "王者荣耀",
                                 "date":  "2026-11-29",
@@ -3644,12 +3650,6 @@
                                 "name":  "maimai",
                                 "date":  "2026-11-26",
                                 "lastPlayed":  "2026-11-26T18:13:00.0000000"
-                            },
-                            {
-                                "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
-                                "name":  "osu!",
-                                "date":  "2026-11-25",
-                                "lastPlayed":  "2026-11-25T22:44:52.0000000"
                             },
                             {
                                 "id":  "e9125710-44f3-4473-a14c-bde806b1ff76",
@@ -3815,7 +3815,7 @@
                                  "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                  "name":  "雀魂麻将",
                                  "seconds":  91270,
-                                 "totalSeconds":  409343
+                                 "totalSeconds":  411530
                              },
                              {
                                  "period":  "2026-10",
@@ -3889,7 +3889,7 @@
                                 "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                 "name":  "雀魂麻将",
                                 "seconds":  1899581,
-                                "totalSeconds":  4302394
+                                "totalSeconds":  4304581
                             }
                         ],
     "timelineWindowDays":  14,
@@ -25803,6 +25803,26 @@
                          "startText":  "00:04",
                          "endText":  "03:23",
                          "seconds":  11928
+                     },
+                     {
+                         "date":  "2026-11-29",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  600.95,
+                         "endMinute":  601.93,
+                         "startText":  "10:00",
+                         "endText":  "10:01",
+                         "seconds":  59
+                     },
+                     {
+                         "date":  "2026-11-29",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  603.22,
+                         "endMinute":  638.68,
+                         "startText":  "10:03",
+                         "endText":  "10:38",
+                         "seconds":  2128
                      }
                  ]
 }
