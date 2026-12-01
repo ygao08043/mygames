@@ -1,6 +1,6 @@
 window.RHYTHM_DOCTOR_DATA={
     "version":  "2.1.0",
-    "generatedAt":  "2026-11-29T17:37:16.0770053+08:00",
+    "generatedAt":  "2026-12-01T23:08:20.9360369+08:00",
     "slotCount":  3,
     "summary":  {
                     "uniqueLevels":  39,
@@ -22,13 +22,13 @@ window.RHYTHM_DOCTOR_DATA={
     "slots":  [
                   {
                       "file":  "slot0.rdsave",
-                      "modifiedAt":  "2026-09-29T23:36:50.7341875+08:00",
+                      "modifiedAt":  "2026-11-30T00:13:46.1988700+08:00",
                       "levelCount":  39,
                       "sPlusCount":  15,
                       "sCount":  6,
                       "aPlusOrBetter":  26,
-                      "justFinishedLevel":  "InsomniacHard",
-                      "mistakeCount":  0,
+                      "justFinishedLevel":  "OrientalDubstep",
+                      "mistakeCount":  11,
                       "paigeStays":  false,
                       "levels":  [
                                      {
@@ -308,7 +308,7 @@ window.RHYTHM_DOCTOR_DATA={
                   },
                   {
                       "file":  "slot1.rdsave",
-                      "modifiedAt":  "2026-09-29T23:36:50.7341875+08:00",
+                      "modifiedAt":  "2026-11-30T00:13:46.1998748+08:00",
                       "levelCount":  0,
                       "sPlusCount":  0,
                       "sCount":  0,
@@ -322,7 +322,7 @@ window.RHYTHM_DOCTOR_DATA={
                   },
                   {
                       "file":  "slot2.rdsave",
-                      "modifiedAt":  "2026-09-29T23:36:50.7341875+08:00",
+                      "modifiedAt":  "2026-11-30T00:13:46.1998748+08:00",
                       "levelCount":  0,
                       "sPlusCount":  0,
                       "sCount":  0,
