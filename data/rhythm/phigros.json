@@ -1,9 +1,9 @@
 {
     "version":  "1.20.5",
-    "generatedAt":  "2026-12-01T23:04:30.3836370+08:00",
+    "generatedAt":  "2026-12-02T22:33:31.2049930+08:00",
     "source":  {
                    "type":  "Phigros TapTap cloud save",
-                   "saveUpdatedAt":  "2026-11-29T16:38:47.351Z",
+                   "saveUpdatedAt":  "2026-12-01T15:50:33.040Z",
                    "metadata":  "Catrong/phi-plugin resources/info/info.csv (TSV)",
                    "metadataSongs":  329,
                    "missingMetadata":  0,
@@ -15,7 +15,7 @@
                     "calculatedRks":  15.8986907,
                     "cloudSummaryRks":  15.89869022,
                     "rksMode":  "calculated",
-                    "phiCount":  137,
+                    "phiCount":  138,
                     "fcCount":  144,
                     "playedCharts":  315,
                     "avatar":  "Introduction",
@@ -51,9 +51,9 @@
                      "charter":  "Ctymax vs. IUIsauce -村头烤鱼蘸凹酱-"
                  },
                  {
-                     "songId":  "LuminousEntitiesLostHeart.NormalMfeatUsagiDenki.0",
-                     "title":  "Luminous Entities Lost Heart",
-                     "composer":  "NormalM feat. Usagi Denki",
+                     "songId":  "OMG.DopamnevszEnsEn.0",
+                     "title":  "OMG",
+                     "composer":  "Dopam!ne vs zEnsEn",
                      "difficulty":  "IN",
                      "difficultyIndex":  2,
                      "constant":  15.2,
@@ -62,7 +62,7 @@
                      "rks":  15.2,
                      "status":  "Phi",
                      "isFc":  true,
-                     "charter":  "光る星"
+                     "charter":  "MAS"
                  }
              ],
     "best27":  [
@@ -1035,6 +1035,20 @@
                        "charter":  "XMT小咩兔 \u003ew\u003c"
                    },
                    {
+                       "songId":  "OMG.DopamnevszEnsEn.0",
+                       "title":  "OMG",
+                       "composer":  "Dopam!ne vs zEnsEn",
+                       "difficulty":  "IN",
+                       "difficultyIndex":  2,
+                       "constant":  15.2,
+                       "score":  1000000,
+                       "accuracy":  100,
+                       "rks":  15.2,
+                       "status":  "Phi",
+                       "isFc":  true,
+                       "charter":  "MAS"
+                   },
+                   {
                        "songId":  "LuminousEntitiesLostHeart.NormalMfeatUsagiDenki.0",
                        "title":  "Luminous Entities Lost Heart",
                        "composer":  "NormalM feat. Usagi Denki",
@@ -1089,20 +1103,6 @@
                        "status":  "S",
                        "isFc":  false,
                        "charter":  "StR-1"
-                   },
-                   {
-                       "songId":  "OMG.DopamnevszEnsEn.0",
-                       "title":  "OMG",
-                       "composer":  "Dopam!ne vs zEnsEn",
-                       "difficulty":  "IN",
-                       "difficultyIndex":  2,
-                       "constant":  15.2,
-                       "score":  998950,
-                       "accuracy":  99.894958,
-                       "rks":  15.12912145,
-                       "status":  "FC",
-                       "isFc":  true,
-                       "charter":  "MAS"
                    },
                    {
                        "songId":  "Rebirth.ああああ.0",
@@ -4871,7 +4871,7 @@
                               "IN":  {
                                          "cleared":  240,
                                          "fullCombo":  98,
-                                         "phi":  92
+                                         "phi":  93
                                      },
                               "AT":  {
                                          "cleared":  25,
@@ -5335,6 +5335,11 @@
                       "date":  "2026-12-01",
                       "rks":  15.8986907,
                       "saveUpdatedAt":  "2026-11-29T16:38:47.351Z"
+                  },
+                  {
+                      "date":  "2026-12-02",
+                      "rks":  15.8986907,
+                      "saveUpdatedAt":  "2026-12-01T15:50:33.040Z"
                   }
               ]
 }
