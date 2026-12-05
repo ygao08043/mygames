@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
-    "build":  "v1.21.0",
-    "generatedAt":  "2026-12-04T21:57:35.4205263+08:00",
+    "build":  "v1.22.0",
+    "generatedAt":  "2026-12-05T15:30:17.3309249+08:00",
     "eaId":  "PIANOYMKF",
     "platform":  "pc",
     "source":  {
@@ -14,7 +14,7 @@
                               "key":  "bf1",
                               "title":  "Battlefield 1",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-04T21:57:35.4205263+08:00",
+                              "updatedAt":  "2026-12-05T15:30:17.3309249+08:00",
                               "endpoint":  "https://api.gametools.network/bf1/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
@@ -8380,7 +8380,7 @@
                                       },
                               "error":  null,
                               "dataQuality":  "online",
-                              "playniteSeconds":  389637,
+                              "playniteSeconds":  389700,
                               "playniteName":  "Battlefield 1",
                               "playniteId":  "901a387c-5431-4985-89b3-128142b21167"
                           },
@@ -8388,7 +8388,7 @@
                               "key":  "bfv",
                               "title":  "Battlefield V",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-04T21:57:35.4205263+08:00",
+                              "updatedAt":  "2026-12-05T15:30:17.3309249+08:00",
                               "endpoint":  "https://api.gametools.network/bfv/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
@@ -19044,7 +19044,7 @@
                   "bf6":  {
                               "key":  "bf6",
                               "title":  "Battlefield 6",
-                              "status":  "ok",
+                              "status":  "cached",
                               "updatedAt":  "2026-12-04T21:57:35.4205263+08:00",
                               "endpoint":  "https://api.gametools.network/bf6/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
                               "profile":  {
@@ -23610,13 +23610,13 @@
                                           "platform":  "pc",
                                           "platformId":  1
                                       },
-                              "error":  null,
-                              "dataQuality":  "online",
+                              "error":  "curl: (22) The requested URL returned error: 404",
+                              "dataQuality":  "cached",
                               "playniteSeconds":  344880,
                               "playniteName":  "Battlefield 6",
                               "playniteId":  "755257c8-8508-4fd1-9bfd-8be1de672318"
                           }
               },
-    "playniteTotalSeconds":  1010817,
-    "playniteCapturedAt":  "2026-12-04T22:00:36.6117586+08:00"
+    "playniteTotalSeconds":  1010880,
+    "playniteCapturedAt":  "2026-12-05T15:33:00.5250663+08:00"
 }

@@ -1,34 +1,33 @@
 window.RHYTHM_DOCTOR_DATA={
     "version":  "2.1.0",
-    "generatedAt":  "2026-12-04T22:00:37.4090821+08:00",
+    "generatedAt":  "2026-12-05T15:33:03.3657369+08:00",
     "slotCount":  3,
     "summary":  {
-                    "uniqueLevels":  39,
+                    "uniqueLevels":  40,
                     "sPlus":  15,
                     "s":  6,
-                    "aPlusOrBetter":  26,
+                    "aPlusOrBetter":  27,
                     "rankDistribution":  {
                                              "S+":  15,
                                              "S":  6,
                                              "S-":  1,
-                                             "A+":  4,
-                                             "A":  6,
-                                             "B+":  2,
+                                             "A+":  5,
+                                             "A":  7,
+                                             "B+":  3,
                                              "B":  2,
-                                             "C+":  2,
                                              "C":  1
                                          }
                 },
     "slots":  [
                   {
                       "file":  "slot0.rdsave",
-                      "modifiedAt":  "2026-11-30T00:13:46.1988700+08:00",
-                      "levelCount":  39,
+                      "modifiedAt":  "2026-12-04T23:47:46.8646860+08:00",
+                      "levelCount":  40,
                       "sPlusCount":  15,
                       "sCount":  6,
-                      "aPlusOrBetter":  26,
-                      "justFinishedLevel":  "OrientalDubstep",
-                      "mistakeCount":  11,
+                      "aPlusOrBetter":  27,
+                      "justFinishedLevel":  "HaileyDuet",
+                      "mistakeCount":  1,
                       "paigeStays":  false,
                       "levels":  [
                                      {
@@ -214,6 +213,13 @@ window.RHYTHM_DOCTOR_DATA={
                                          "tries":  0
                                      },
                                      {
+                                         "id":  "Unreachable",
+                                         "title":  "Unreachable",
+                                         "rank":  "A+",
+                                         "rankValue":  42,
+                                         "tries":  0
+                                     },
+                                     {
                                          "id":  "AthleteFinale",
                                          "title":  "Athlete Finale",
                                          "rank":  "A",
@@ -223,6 +229,13 @@ window.RHYTHM_DOCTOR_DATA={
                                      {
                                          "id":  "Freezeshot",
                                          "title":  "Freezeshot",
+                                         "rank":  "A",
+                                         "rankValue":  41,
+                                         "tries":  0
+                                     },
+                                     {
+                                         "id":  "HaileyDuet",
+                                         "title":  "Hailey Duet",
                                          "rank":  "A",
                                          "rankValue":  41,
                                          "tries":  0
@@ -256,6 +269,13 @@ window.RHYTHM_DOCTOR_DATA={
                                          "tries":  0
                                      },
                                      {
+                                         "id":  "BeansHopper",
+                                         "title":  "Beans Hopper",
+                                         "rank":  "B+",
+                                         "rankValue":  32,
+                                         "tries":  0
+                                     },
+                                     {
                                          "id":  "Invisible",
                                          "title":  "Invisible",
                                          "rank":  "B+",
@@ -284,20 +304,6 @@ window.RHYTHM_DOCTOR_DATA={
                                          "tries":  0
                                      },
                                      {
-                                         "id":  "BeansHopper",
-                                         "title":  "Beans Hopper",
-                                         "rank":  "C+",
-                                         "rankValue":  22,
-                                         "tries":  0
-                                     },
-                                     {
-                                         "id":  "HaileyDuet",
-                                         "title":  "Hailey Duet",
-                                         "rank":  "C+",
-                                         "rankValue":  22,
-                                         "tries":  0
-                                     },
-                                     {
                                          "id":  "VividStasis",
                                          "title":  "Vivid Stasis",
                                          "rank":  "C",
@@ -308,7 +314,7 @@ window.RHYTHM_DOCTOR_DATA={
                   },
                   {
                       "file":  "slot1.rdsave",
-                      "modifiedAt":  "2026-11-30T00:13:46.1998748+08:00",
+                      "modifiedAt":  "2026-12-04T23:47:46.8656929+08:00",
                       "levelCount":  0,
                       "sPlusCount":  0,
                       "sCount":  0,
@@ -322,7 +328,7 @@ window.RHYTHM_DOCTOR_DATA={
                   },
                   {
                       "file":  "slot2.rdsave",
-                      "modifiedAt":  "2026-11-30T00:13:46.1998748+08:00",
+                      "modifiedAt":  "2026-12-04T23:47:46.8656929+08:00",
                       "levelCount":  0,
                       "sPlusCount":  0,
                       "sCount":  0,
@@ -519,6 +525,13 @@ window.RHYTHM_DOCTOR_DATA={
                            "tries":  0
                        },
                        {
+                           "id":  "Unreachable",
+                           "title":  "Unreachable",
+                           "rank":  "A+",
+                           "rankValue":  42,
+                           "tries":  0
+                       },
+                       {
                            "id":  "AthleteFinale",
                            "title":  "Athlete Finale",
                            "rank":  "A",
@@ -528,6 +541,13 @@ window.RHYTHM_DOCTOR_DATA={
                        {
                            "id":  "Freezeshot",
                            "title":  "Freezeshot",
+                           "rank":  "A",
+                           "rankValue":  41,
+                           "tries":  0
+                       },
+                       {
+                           "id":  "HaileyDuet",
+                           "title":  "Hailey Duet",
                            "rank":  "A",
                            "rankValue":  41,
                            "tries":  0
@@ -561,6 +581,13 @@ window.RHYTHM_DOCTOR_DATA={
                            "tries":  0
                        },
                        {
+                           "id":  "BeansHopper",
+                           "title":  "Beans Hopper",
+                           "rank":  "B+",
+                           "rankValue":  32,
+                           "tries":  0
+                       },
+                       {
                            "id":  "Invisible",
                            "title":  "Invisible",
                            "rank":  "B+",
@@ -586,20 +613,6 @@ window.RHYTHM_DOCTOR_DATA={
                            "title":  "Tape Stop Night",
                            "rank":  "B",
                            "rankValue":  31,
-                           "tries":  0
-                       },
-                       {
-                           "id":  "BeansHopper",
-                           "title":  "Beans Hopper",
-                           "rank":  "C+",
-                           "rankValue":  22,
-                           "tries":  0
-                       },
-                       {
-                           "id":  "HaileyDuet",
-                           "title":  "Hailey Duet",
-                           "rank":  "C+",
-                           "rankValue":  22,
                            "tries":  0
                        },
                        {
