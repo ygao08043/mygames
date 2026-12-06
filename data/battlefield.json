@@ -1,20 +1,21 @@
 {
     "schemaVersion":  1,
     "build":  "v1.22.0",
-    "generatedAt":  "2026-12-06T13:06:57.3887985+08:00",
+    "generatedAt":  "2026-12-06T17:18:23.5942752+08:00",
     "eaId":  "PIANOYMKF",
     "platform":  "pc",
     "source":  {
                    "provider":  "GameTools Network",
                    "apiBase":  "https://api.gametools.network",
-                   "note":  "Public Battlefield stats API. BF1 true sessions are sparse because GameTools play sessions require a manager-enabled server; other titles use local sync-interval deltas unless another report source is imported. BF2042 all-zero/hasResults=false payloads are marked upstream_broken."
+                   "fallbackApiBase":  "https://jp-api.gametools.network",
+                   "note":  "Public Battlefield stats API with Japan regional failover. BF1 true sessions are sparse because GameTools play sessions require a manager-enabled server; other titles use local sync-interval deltas unless another report source is imported. Empty/all-zero/hasResults=false profiles are rejected; last good cached data is retained."
                },
     "games":  {
                   "bf1":  {
                               "key":  "bf1",
                               "title":  "Battlefield 1",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-06T13:06:57.3887985+08:00",
+                              "updatedAt":  "2026-12-06T17:18:23.5942752+08:00",
                               "endpoint":  "https://api.gametools.network/bf1/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
@@ -8388,7 +8389,7 @@
                               "key":  "bfv",
                               "title":  "Battlefield V",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-06T13:06:57.3887985+08:00",
+                              "updatedAt":  "2026-12-06T17:18:23.5942752+08:00",
                               "endpoint":  "https://api.gametools.network/bfv/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
@@ -19035,21 +19036,21 @@
                                                          },
                                              "level":  0
                                          },
-                                 "error":  "curl: (22) The requested URL returned error: 404",
+                                 "error":  "api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false · 远程服务器返回错误: (404) 未找到。 | jp-api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false · 远程服务器返回错误: (502) 错误的网关。 | api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false\u0026skip_battlelog=false · Empty or all-zero player profile | jp-api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false\u0026skip_battlelog=false · 远程服务器返回错误: (502) 错误的网关。 | api.gametools.network · nucleus_id=1015988860725\u0026platform=pc\u0026format_values=false\u0026playerid=1007369860725 · Empty or all-zero player profile | jp-api.gametools.network · nucleus_id=1015988860725\u0026platform=pc\u0026format_values=false\u0026playerid=1007369860725 · 远程服务器返回错误: (502) 错误的网关。 | api.gametools.network · nucleus_id=1015988860725\u0026playerid=1007369860725\u0026platform=pc\u0026format_values=false · Empty or all-zero player profile | jp-api.gametools.network · nucleus_id=1015988860725\u0026playerid=1007369860725\u0026platform=pc\u0026format_values=false · 远程服务器返回错误: (502) 错误的网关。",
                                  "dataQuality":  "cached",
-                                 "playniteSeconds":  247920,
+                                 "playniteSeconds":  250020,
                                  "playniteName":  "Battlefield 2042",
                                  "playniteId":  "a3908c47-ce9b-40d9-8704-64f182362c83"
                              },
                   "bf6":  {
                               "key":  "bf6",
                               "title":  "Battlefield 6",
-                              "status":  "cached",
-                              "updatedAt":  "2026-12-04T21:57:35.4205263+08:00",
-                              "endpoint":  "https://api.gametools.network/bf6/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
+                              "status":  "ok",
+                              "updatedAt":  "2026-12-06T17:18:23.5942752+08:00",
+                              "endpoint":  "https://api.gametools.network/bf6/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false\u0026skip_battlelog=false",
                               "profile":  {
-                                              "userName":  "pianoymkf",
-                                              "avatar":  "",
+                                              "userName":  "PIANOYMKF",
+                                              "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
                                               "rank":  null,
                                               "secondsPlayed":  239703,
                                               "kills":  1460,
@@ -19097,8 +19098,8 @@
                                             ],
                               "raw":  {
                                           "userId":  "1015988860725",
-                                          "avatar":  "",
-                                          "userName":  "pianoymkf",
+                                          "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
+                                          "userName":  "PIANOYMKF",
                                           "id":  "1007369860725",
                                           "humanPrecentage":  55.48,
                                           "score":  558320,
@@ -23610,13 +23611,13 @@
                                           "platform":  "pc",
                                           "platformId":  1
                                       },
-                              "error":  "curl: (22) The requested URL returned error: 404",
-                              "dataQuality":  "cached",
+                              "error":  null,
+                              "dataQuality":  "online",
                               "playniteSeconds":  344880,
                               "playniteName":  "Battlefield 6",
                               "playniteId":  "755257c8-8508-4fd1-9bfd-8be1de672318"
                           }
               },
-    "playniteTotalSeconds":  1010880,
-    "playniteCapturedAt":  "2026-12-06T13:09:30.8956172+08:00"
+    "playniteTotalSeconds":  1012980,
+    "playniteCapturedAt":  "2026-12-06T17:20:48.0802304+08:00"
 }
