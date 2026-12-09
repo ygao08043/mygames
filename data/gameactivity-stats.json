@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "build":  "v1.22.1",
-    "generatedAt":  "2026-12-09T23:51:39.8445872+08:00",
+    "generatedAt":  "2026-12-10T00:42:20.9480315+08:00",
     "source":  {
                    "provider":  "Playnite GameActivity",
                    "fields":  [
@@ -21,7 +21,7 @@
     "currentYear":  "2026",
     "totals":  {
                    "recordedSeconds":  4464612,
-                   "last7DaysSeconds":  102188,
+                   "last7DaysSeconds":  89575,
                    "currentMonthSeconds":  154413,
                    "currentYearSeconds":  4464612,
                    "activeDays":  283
@@ -1162,6 +1162,10 @@
                   {
                       "date":  "2026-12-09",
                       "seconds":  19891
+                  },
+                  {
+                      "date":  "2026-12-10",
+                      "seconds":  0
                   }
               ],
     "weekly":  [
@@ -2954,7 +2958,7 @@
                            {
                                "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                "name":  "雀魂麻将",
-                               "seconds":  45908
+                               "seconds":  33349
                            },
                            {
                                "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
@@ -2990,11 +2994,6 @@
                                "id":  "579dd5f2-6d58-4423-ba8b-c837014df0bf",
                                "name":  "Rhythm Doctor",
                                "seconds":  1022
-                           },
-                           {
-                               "id":  "e9125710-44f3-4473-a14c-bde806b1ff76",
-                               "name":  "Arcaea",
-                               "seconds":  54
                            }
                        ],
     "currentMonthGames":  [
@@ -4092,7 +4091,7 @@
                         ],
     "timelineWindowDays":  14,
     "timelineStart":  "2026-03-01",
-    "timelineEnd":  "2026-12-09",
+    "timelineEnd":  "2026-12-10",
     "timelineDays":  [
                          {
                              "date":  "2026-03-01",
@@ -5229,6 +5228,10 @@
                          {
                              "date":  "2026-12-09",
                              "label":  "周三"
+                         },
+                         {
+                             "date":  "2026-12-10",
+                             "label":  "周四"
                          }
                      ],
     "timeline":  [

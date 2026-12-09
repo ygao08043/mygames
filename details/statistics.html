@@ -81,10 +81,10 @@
 .period-detail-head b{font-size:14px}.period-detail-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.period-detail h3{font-size:13px;margin:16px 0 9px}
 .daily-top,.year-winner{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px;display:grid;gap:7px}
 .daily-top span,.year-winner span{color:var(--muted);font-size:11px}.daily-top b,.year-winner strong{font-size:17px;overflow-wrap:anywhere}
-.daily-session-list{margin-top:8px;max-height:330px;overflow:auto}.daily-session-row{display:grid;grid-template-columns:105px minmax(0,1fr) auto;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:11px;align-items:center}.daily-session-row b{overflow-wrap:anywhere}.daily-session-row span{color:var(--muted)}
+.daily-session-hit{border:0;padding:0;cursor:pointer;font:inherit;touch-action:manipulation;appearance:none;-webkit-appearance:none}.daily-session-hit:focus-visible{outline:2px solid var(--accent);outline-offset:2px;z-index:7}.daily-session-hit[aria-expanded="true"]{outline:2px solid var(--text);outline-offset:1px;z-index:7}.daily-session-tooltip{white-space:normal;overflow-wrap:anywhere;min-width:115px}
 .period-inline{grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:24px}.period-inline .pie{height:230px}.period-legend{max-height:280px;overflow:auto;grid-template-columns:1fr;align-content:start;gap:10px}.period-legend .legend-name{white-space:normal;overflow-wrap:anywhere}.period-legend .legend-value{white-space:nowrap}
 .year-month-table-wrap{overflow:auto;max-height:440px;margin-top:10px}.year-month-table{border-collapse:collapse;width:100%;font-size:11px;min-width:400px;text-align:left}.year-month-table th,.year-month-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.year-month-table th{position:sticky;top:0;background:var(--panel);color:var(--muted)}.year-month-table td:nth-child(2){overflow-wrap:anywhere;min-width:100px}.year-month-table td:not(:nth-child(2)){white-space:nowrap}.year-month-title{font-size:13px;margin:16px 0 0}.distribution-controls{display:flex;gap:6px;flex-wrap:wrap}
-@media(max-width:560px){.period-inline{grid-template-columns:1fr}.period-inline .pie{width:230px;max-width:100%;justify-self:center}.period-detail{padding:11px}.daily-session-row{grid-template-columns:83px minmax(0,1fr) auto;font-size:10px}.section-head{flex-wrap:wrap}.period-legend{grid-template-columns:1fr}.year-month-table-wrap{max-height:390px}}
+@media(max-width:560px){.period-inline{grid-template-columns:1fr}.period-inline .pie{width:230px;max-width:100%;justify-self:center}.period-detail{padding:11px}/* Daily session details appear in the floating tooltip. */.section-head{flex-wrap:wrap}.period-legend{grid-template-columns:1fr}.year-month-table-wrap{max-height:390px}}
 </style>
 <!-- YMKF site icon hf26 -->
 <link rel="icon" href="../assets/playnite/favicon.ico?v=1.19.34" sizes="any">
@@ -215,15 +215,54 @@ function drawRangeChart(kind,range){
  else scroll.scrollLeft=oldScroll;
  renderPeriodDetail(kind);
 }
+/* YMKF_DAILY_SESSION_TOOLTIP_V1: only the expanded single-day timeline. */
+let dailyTipAnchor=null,dailyTipBound=false;
+function hideDailySessionTip(){
+ const tip=document.getElementById('dailySessionTooltip');
+ if(tip)tip.classList.remove('show');
+ if(dailyTipAnchor)dailyTipAnchor.setAttribute('aria-expanded','false');
+ dailyTipAnchor=null;
+}
+function showDailySessionTip(bar){
+ if(dailyTipAnchor===bar){hideDailySessionTip();return}
+ hideDailySessionTip();
+ let tip=document.getElementById('dailySessionTooltip');
+ if(!tip){
+  tip=document.createElement('div');tip.id='dailySessionTooltip';tip.className='chart-tooltip daily-session-tooltip';tip.setAttribute('role','status');tip.setAttribute('aria-live','polite');document.body.appendChild(tip);
+ }
+ const {game,sessionTime,sessionDuration}=bar.dataset;
+ tip.innerHTML=`<b>${esc(game||'未知游戏')}</b><br><span>${esc(sessionTime||'—')}</span><br><span>${esc(sessionDuration||'—')}</span>`;
+ tip.classList.add('show');dailyTipAnchor=bar;bar.setAttribute('aria-expanded','true');
+ const r=bar.getBoundingClientRect(),box=tip.getBoundingClientRect(),pad=12,vw=document.documentElement.clientWidth||innerWidth,vh=document.documentElement.clientHeight||innerHeight;
+ const x=Math.max(pad,Math.min(r.left+r.width/2-box.width/2,vw-box.width-pad));
+ let y=r.top-box.height-8;
+ if(y<pad)y=r.bottom+8;
+ y=Math.max(pad,Math.min(y,vh-box.height-pad));
+ tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function bindDailySessionTips(host){
+ host.querySelectorAll('.daily-session-hit').forEach(bar=>bar.addEventListener('click',()=>showDailySessionTip(bar)));
+ if(dailyTipBound)return;
+ dailyTipBound=true;
+ document.addEventListener('click',e=>{if(!e.target.closest?.('.daily-session-hit'))hideDailySessionTip()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hideDailySessionTip()});
+ window.addEventListener('scroll',hideDailySessionTip,true);
+ window.addEventListener('resize',hideDailySessionTip);
+}
 function singleDayTimeline(key,sessions){
  if(!sessions.length)return '<div class="timeline-empty">当天没有会话记录</div>';
  const sorted=[...sessions].sort((a,b)=>Number(a.startMinute)-Number(b.startMinute)||Number(a.endMinute)-Number(b.endMinute)),lanes=[];
- const bars=sorted.map((s,i)=>{const start=Math.max(0,Math.min(1440,Number(s.startMinute)||0)),end=Math.max(start,Math.min(1440,Number(s.endMinute)||0));let lane=lanes.findIndex(last=>last<=start);if(lane<0)lane=lanes.length;lanes[lane]=end;const name=s.name||'未知游戏';return `<i class="session" title="${esc(name+' · '+s.startText+'–'+s.endText+' · '+exactTime(s.seconds))}" style="left:${start/14.4}%;width:${Math.max(.15,(end-start)/14.4)}%;top:${5+lane*25}px;background:${colorFor(s.id||name,i)}"><span class="session-name">${esc(name)}</span></i>`}).join('');
+ const bars=sorted.map((s,i)=>{
+  const start=Math.max(0,Math.min(1440,Number(s.startMinute)||0)),end=Math.max(start,Math.min(1440,Number(s.endMinute)||0));
+  let lane=lanes.findIndex(last=>last<=start);if(lane<0)lane=lanes.length;lanes[lane]=end;
+  const name=s.name||'未知游戏',time=(s.startText||'—')+' – '+(end===1440?'24:00':s.endText||'—'),duration=exactTime(s.seconds);
+  return `<button class="session daily-session-hit" type="button" data-game="${esc(name)}" data-session-time="${esc(time)}" data-session-duration="${esc(duration)}" aria-label="${esc(name+' · '+time+' · '+duration)}" aria-expanded="false" style="left:${start/14.4}%;width:${Math.max(.15,(end-start)/14.4)}%;top:${5+lane*25}px;background:${colorFor(s.id||name,i)}"><span class="session-name">${esc(name)}</span></button>`;
+ }).join('');
  const hours=Array.from({length:24},(_,i)=>`<span>${String(i).padStart(2,'0')}</span>`).join('');
- const list=sorted.map(s=>`<div class="daily-session-row"><span>${esc(s.startText||'—')} – ${esc(Number(s.endMinute)===1440?'24:00':s.endText||'—')}</span><b>${esc(s.name||'未知游戏')}</b><span>${exactTime(s.seconds)}</span></div>`).join('');
- return `<div class="timeline-wrap"><div class="timeline"><div class="time-head"><span>日期</span>${hours}</div><div class="day-row" style="min-height:${Math.max(52,lanes.length*25+10)}px"><div class="day-label">${esc(key)}</div><div class="track">${bars}</div></div></div></div><div class="daily-session-list">${list}</div>`;
+ return `<div class="timeline-wrap"><div class="timeline"><div class="time-head"><span>日期</span>${hours}</div><div class="day-row" style="min-height:${Math.max(52,lanes.length*25+10)}px"><div class="day-label">${esc(key)}</div><div class="track">${bars}</div></div></div></div>`;
 }
 function renderPeriodDetail(kind){
+ if(kind==='daily')hideDailySessionTip();
  const host=$('#'+kind+'Detail'),key=periodSelection[kind];if(!host)return;
  if(!key||!periodOpen[kind]){host.hidden=true;host.innerHTML='';return}
  const {start,end}=periodBounds(kind,key),sessions=sessionsIn(start,end),rows=gameRows(sessions),total=sumSeconds(rows),title=periodTitle(kind,key),top=rows[0];
@@ -231,6 +270,7 @@ function renderPeriodDetail(kind){
  const summary=`<div class="period-detail-head"><div><b>${esc(title)}</b><p>总时长 ${fullHours(total)} · ${sessions.length} 个会话片段</p></div><button class="chip" type="button" data-close-period>收起</button></div>`;
  if(kind==='daily'){
  host.innerHTML=summary+`<div class="daily-top"><span>当日游玩最多的游戏</span><b>${esc(top?.name||'暂无记录')}</b><span>${top?fullHours(top.seconds)+' · '+pct(top.seconds,total):'—'}</span></div><h3>当日会话时间轴</h3>${singleDayTimeline(key,sessions)}`;
+ bindDailySessionTips(host);
  }else{
  host.innerHTML=summary+`<div class="pie-layout period-inline"><div class="pie"><canvas id="${kind}DetailPie"></canvas></div><div class="legend period-legend">${rankedLegend(rows)}</div></div>`;
  drawDonut($('#'+kind+'DetailPie'),rows);
