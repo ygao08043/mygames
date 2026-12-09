@@ -69,6 +69,23 @@
 @media(max-width:900px){.period-pair{grid-template-columns:1fr}.week-wide .legend{grid-template-columns:1fr}.week-wide .pie-layout{grid-template-columns:220px minmax(0,1fr);gap:24px}.week-wide .pie{height:240px}}
 @media(max-width:560px){.metrics-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics-grid .metric{padding:12px 8px}.metrics-grid .metric b{font-size:21px}.period-pie .section-head,.week-wide .section-head{flex-direction:column;align-items:stretch;gap:12px}.period-pie .pie-layout,.week-wide .pie-layout{grid-template-columns:1fr;gap:16px}.period-pie .pie,.week-wide .pie{width:240px;max-width:100%;height:240px;justify-self:center}.period-pie .legend,.week-wide .legend{grid-template-columns:1fr}.period-pie .legend-row{font-size:12px}.period-pie .pie-period-nav{max-width:none}}
 </style>
+<style id="YMKF_STATS_INTERACTIVE_V1221_STYLE">
+.trend-svg{display:block;overflow:visible;width:100%;height:305px;user-select:none}
+.chart-stage{height:305px;min-width:100%}.trend-grid{stroke:var(--line);stroke-width:1}.trend-axis,.trend-date{font:11px system-ui;fill:var(--muted)}
+.trend-line{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.trend-node{cursor:pointer;outline:none}.trend-node circle{fill:var(--accent);stroke:var(--panel);stroke-width:1.5;pointer-events:none}
+.trend-node.selected circle,.trend-node:focus-visible circle,.trend-node:hover circle{fill:var(--text);stroke:var(--accent);stroke-width:3;r:6px}
+.trend-node.selected .trend-date,.trend-node:focus-visible .trend-date{fill:var(--text);font-weight:700}
+.period-detail{margin-top:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);min-width:0}
+.period-detail[hidden]{display:none}.period-detail-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.period-detail-head b{font-size:14px}.period-detail-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.period-detail h3{font-size:13px;margin:16px 0 9px}
+.daily-top,.year-winner{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px;display:grid;gap:7px}
+.daily-top span,.year-winner span{color:var(--muted);font-size:11px}.daily-top b,.year-winner strong{font-size:17px;overflow-wrap:anywhere}
+.daily-session-list{margin-top:8px;max-height:330px;overflow:auto}.daily-session-row{display:grid;grid-template-columns:105px minmax(0,1fr) auto;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:11px;align-items:center}.daily-session-row b{overflow-wrap:anywhere}.daily-session-row span{color:var(--muted)}
+.period-inline{grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:24px}.period-inline .pie{height:230px}.period-legend{max-height:280px;overflow:auto;grid-template-columns:1fr;align-content:start;gap:10px}.period-legend .legend-name{white-space:normal;overflow-wrap:anywhere}.period-legend .legend-value{white-space:nowrap}
+.year-month-table-wrap{overflow:auto;max-height:440px;margin-top:10px}.year-month-table{border-collapse:collapse;width:100%;font-size:11px;min-width:400px;text-align:left}.year-month-table th,.year-month-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.year-month-table th{position:sticky;top:0;background:var(--panel);color:var(--muted)}.year-month-table td:nth-child(2){overflow-wrap:anywhere;min-width:100px}.year-month-table td:not(:nth-child(2)){white-space:nowrap}.year-month-title{font-size:13px;margin:16px 0 0}.distribution-controls{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:560px){.period-inline{grid-template-columns:1fr}.period-inline .pie{width:230px;max-width:100%;justify-self:center}.period-detail{padding:11px}.daily-session-row{grid-template-columns:83px minmax(0,1fr) auto;font-size:10px}.section-head{flex-wrap:wrap}.period-legend{grid-template-columns:1fr}.year-month-table-wrap{max-height:390px}}
+</style>
 <!-- YMKF site icon hf26 -->
 <link rel="icon" href="../assets/playnite/favicon.ico?v=1.19.34" sizes="any">
 <link rel="shortcut icon" href="../assets/playnite/favicon.ico?v=1.19.34">
@@ -84,19 +101,19 @@
 <!-- /YMKF site icon hf26 -->
 </head>
 <body><main class="wrap">
-<div class="top"><a class="back" href="../index.html">← 返回游戏库</a><div class="build">Build v1.22.0</div></div>
+<div class="top"><a class="back" href="../index.html">← 返回游戏库</a><div class="build">Build v1.22.1</div></div>
 <div class="hero"><div><h1>统计图表</h1><p>来自 Playnite GameActivity 会话记录 · 自动随 RUN_SYNC 更新</p></div><div class="status" id="status">读取数据中…</div></div>
 <div id="content" class="loading">正在载入 GameActivity 统计数据…</div>
 </main>
 <div id="chartTooltip" class="chart-tooltip"></div>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let DATA=null, dailyRange=30, weeklyRange=16, monthlyRange=18, timelinePage=0;
+let DATA=null, dailyRange=7, weeklyRange=12, monthlyRange=6, timelinePage=0;
 const h=s=>`${(Number(s||0)/3600).toFixed(Number(s||0)>=36000?0:1)} h`;
 const pct=(a,b)=>b>0?`${(a/b*100).toFixed(1)}%`:'0%';
 const shortDate=s=>{const d=new Date(s+'T00:00:00');return `${d.getMonth()+1}/${d.getDate()}`};
 const colorFor=(key,i=0)=>{let x=0;for(const c of String(key||i))x=(x*31+c.charCodeAt(0))>>>0;return `hsl(${x%360} 68% 62%)`};
-function setupCanvas(canvas){const r=canvas.getBoundingClientRect(),dpr=Math.max(1,devicePixelRatio||1);canvas.width=Math.max(300,Math.floor(r.width*dpr));canvas.height=Math.max(150,Math.floor(r.height*dpr));const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return {c,w:r.width,h:r.height}}
+function setupCanvas(canvas){const r=canvas.getBoundingClientRect(),dpr=Math.max(1,devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(r.width*dpr));canvas.height=Math.max(1,Math.floor(r.height*dpr));const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return {c,w:r.width,h:r.height}}
 function niceMax(v){if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),n=v/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
 function exactTime(s){s=Math.max(0,Math.round(Number(s||0)));const H=Math.floor(s/3600),M=Math.floor((s%3600)/60),S=s%60;const parts=[];if(H)parts.push(H+'小时');if(M)parts.push(M+'分');if(S||!parts.length)parts.push(S+'秒');return parts.join(' ')}
 function tipHtml(title,seconds,extra=''){return `<b>${esc(title)}</b><br><span>${exactTime(seconds)} · ${(Number(seconds||0)/3600).toFixed(2)} h${extra?` · ${esc(extra)}`:''}</span>`}
@@ -137,68 +154,141 @@ function renderTimeline(){
   }).join('');
   host.innerHTML=`<div class="timeline"><div class="time-head"><span>日期</span>${head}</div>${rows}</div>`;
 }
-/* YMKF_STATS_PERIOD_PIES_V2: independent rolling-7-day/calendar navigation. */
-const pieOffsets={last7:0,month:0,year:0};
-function pieDate(s){return new Date(String(s).slice(0,10)+'T00:00:00Z')}
-function pieYmd(d){return d.toISOString().slice(0,10)}
-function pieShift(s,n){const d=pieDate(s);d.setUTCDate(d.getUTCDate()+n);return pieYmd(d)}
-function pieAnchor(){return DATA.timelineEnd || (DATA.daily||[]).slice(-1)[0]?.date || new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
-function pieBounds(kind,offset=pieOffsets[kind]){
-  const anchor=pieAnchor(),d=pieDate(anchor);let start,end;
-  if(kind==='last7'){end=pieShift(anchor,offset*7);start=pieShift(end,-6)}
-  else if(kind==='month'){d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+offset);start=pieYmd(d);d.setUTCMonth(d.getUTCMonth()+1);end=pieShift(pieYmd(d),-1)}
-  else {d.setUTCMonth(0,1);d.setUTCFullYear(d.getUTCFullYear()+offset);start=pieYmd(d);d.setUTCFullYear(d.getUTCFullYear()+1);end=pieShift(pieYmd(d),-1)}
-  return {start,end};
+/* YMKF_STATS_INTERACTIVE_V1221 */
+const periodSelection={daily:null,weekly:null,monthly:null};
+const periodOpen={daily:false,weekly:true,monthly:true};
+let selectedYear='',distributionYear='',distributionMonth='all';
+const periodRows={daily:[],weekly:[],monthly:[]};
+const dateObj=s=>new Date(String(s).slice(0,10)+'T00:00:00Z');
+const ymd=d=>d.toISOString().slice(0,10);
+function shiftDay(s,n){const d=dateObj(s);d.setUTCDate(d.getUTCDate()+n);return ymd(d)}
+function monthEnd(m){const d=dateObj(m+'-01');d.setUTCMonth(d.getUTCMonth()+1);d.setUTCDate(0);return ymd(d)}
+function periodKey(kind,row){return String(kind==='daily'?row.date:kind==='weekly'?row.start:row.month)}
+function periodBounds(kind,key){return kind==='daily'?{start:key,end:key}:kind==='weekly'?{start:key,end:shiftDay(key,6)}:{start:key+'-01',end:monthEnd(key)}}
+function periodTitle(kind,key){const b=periodBounds(kind,key);return kind==='weekly'?b.start+' ～ '+b.end:kind==='monthly'?key.slice(0,4)+'年'+Number(key.slice(5))+'月':key}
+function sessionsIn(start,end){return (DATA.timeline||[]).filter(s=>s.date>=start&&s.date<=end&&Number(s.seconds)>0)}
+function gameRows(sessions){
+ const map=new Map();
+ for(const s of sessions){const seconds=Number(s.seconds);if(!Number.isFinite(seconds)||seconds<=0)continue;const id=String(s.id||s.name||'unknown');if(!map.has(id))map.set(id,{id,name:s.name||'未知游戏',seconds:0});map.get(id).seconds+=seconds}
+ return [...map.values()].sort((a,b)=>b.seconds-a.seconds||a.name.localeCompare(b.name));
 }
-function pieEarliest(){return DATA.analyticsStart || DATA.timelineStart || DATA.coverageStart || pieAnchor()}
-function pieRows(kind){
-  const {start,end}=pieBounds(kind),games=new Map();
-  for(const s of DATA.timeline||[]){
-    const seconds=Number(s.seconds||0);
-    if(s.date<start || s.date>end || !Number.isFinite(seconds) || seconds<=0)continue;
-    const id=String(s.id||s.name||'unknown');
-    if(!games.has(id))games.set(id,{id,name:s.name||'未知游戏',seconds:0});
-    games.get(id).seconds+=seconds;
-  }
-  return [...games.values()].sort((a,b)=>b.seconds-a.seconds || a.name.localeCompare(b.name));
+const sumSeconds=rows=>rows.reduce((sum,r)=>sum+Number(r.seconds||0),0);
+const fullHours=s=>(Number(s||0)/3600).toFixed(2)+' h';
+function rankedLegend(rows){
+ const total=sumSeconds(rows);
+ return rows.map((r,i)=>`<div class="legend-row"><i class="dot" style="background:${colorFor(r.id||r.name,i)}"></i><span class="legend-name" title="${esc(r.name)}">${esc(r.name)}</span><span class="legend-value">${fullHours(r.seconds)} · ${pct(r.seconds,total)}</span></div>`).join('')||'<div class="legend-value">暂无游玩记录</div>';
 }
-function drawPeriodPies(){
-  for(const kind of ['last7','month','year']){
-    const rows=pieRows(kind),total=rows.reduce((s,r)=>s+r.seconds,0),{start,end}=pieBounds(kind);
-    drawDonut($('#'+kind+'Pie'),rows);
-    $('#'+kind+'Legend').innerHTML=legendHtml(rows,total);
-    $('#'+kind+'PeriodLabel').textContent=kind==='last7'?`${start} ～ ${end}`:kind==='month'?`${start.slice(0,4)}年${Number(start.slice(5,7))}月`:`${start.slice(0,4)}年`;
-    $('#'+kind+'PeriodPrev').disabled=pieBounds(kind,pieOffsets[kind]-1).end<pieEarliest();
-    $('#'+kind+'PeriodNext').disabled=pieOffsets[kind]>=0;
-    $('#'+kind+'PeriodReset').disabled=pieOffsets[kind]===0;
-    const partial=start<pieEarliest()?` · 记录始于 ${pieEarliest()}`:'';
-    $('#'+kind+'PeriodNote').textContent=(kind==='last7'?'连续7个自然日':kind==='month'?'自然月':'自然年')+' · 按 GameActivity 会话时长'+partial;
-  }
+function presentYears(){
+ const y=new Set();
+ for(const r of DATA.monthly||[]){if(/^\d{4}-\d{2}$/.test(r.month))y.add(r.month.slice(0,4))}
+ for(const r of DATA.distributionMonths||[]){if(/^\d{4}-\d{2}$/.test(r.month))y.add(r.month.slice(0,4))}
+ for(const r of DATA.yearlyChampions||[]){if(/^\d{4}$/.test(r.period))y.add(r.period)}
+ if(/^\d{4}$/.test(DATA.currentYear||''))y.add(DATA.currentYear);
+ return [...y].sort().reverse();
 }
-function movePiePeriod(kind,delta){
-  const offset=delta===null?0:pieOffsets[kind]+delta;
-  if(offset>0 || pieBounds(kind,offset).end<pieEarliest())return;
-  pieOffsets[kind]=offset;drawPeriodPies();
+function coveredMonths(year){
+ const months=new Set();
+ for(const r of DATA.monthly||[])if(String(r.month).startsWith(year+'-'))months.add(r.month);
+ for(const r of DATA.distributionMonths||[])if(String(r.month).startsWith(year+'-'))months.add(r.month);
+ return [...months].sort();
 }
-function bindPiePeriods(){
-  for(const kind of ['last7','month','year']){
-    $('#'+kind+'PeriodPrev').onclick=()=>movePiePeriod(kind,-1);
-    $('#'+kind+'PeriodNext').onclick=()=>movePiePeriod(kind,1);
-    $('#'+kind+'PeriodReset').onclick=()=>movePiePeriod(kind,null);
-  }
+function yearOptions(years){return years.map(y=>`<option value="${esc(y)}">${esc(y)}年总体</option>`).join('')}
+function drawRangeChart(kind,range){
+ const rows=rangeRows(DATA[kind]||[],range),host=$('#'+kind+'Stage'),scroll=$('#'+kind+'Scroll');periodRows[kind]=rows;
+ const oldMode=scroll.dataset.rangeMode,oldScroll=scroll.scrollLeft;
+ if(!rows.length){host.style.width='100%';host.innerHTML='<div class="timeline-empty">暂无记录</div>';periodSelection[kind]=null;renderPeriodDetail(kind);return}
+ if(!rows.some(r=>periodKey(kind,r)===periodSelection[kind]))periodSelection[kind]=periodKey(kind,rows[rows.length-1]);
+ const w=Math.max(scroll.clientWidth||320,108+Math.max(0,rows.length-1)*32),H=305,left=58,right=32,top=20,bottom=215;
+ const vals=rows.map(r=>Math.max(0,Number(r.seconds)||0)),max=niceMax(Math.max(1,...vals));
+ const x=i=>left+(rows.length===1?.5:i/(rows.length-1))*(w-left-right),y=v=>bottom-v/max*(bottom-top);
+ const grids=Array.from({length:5},(_,i)=>{const yy=top+(bottom-top)*i/4;return `<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" class="trend-grid"/><text x="${left-8}" y="${yy+4}" text-anchor="end" class="trend-axis">${h(max*(1-i/4))}</text>`}).join('');
+ const points=rows.map((r,i)=>x(i)+','+y(vals[i])).join(' ');
+ const marks=rows.map((r,i)=>{const key=periodKey(kind,r),xx=x(i),yy=y(vals[i]),selected=key===periodSelection[kind],step=rows.length===1?w-left-right:(w-left-right)/(rows.length-1),hitW=Math.max(22,step),title=periodTitle(kind,key);
+ return `<g class="trend-node${selected?' selected':''}" role="button" tabindex="0" aria-label="${esc(title+'，'+exactTime(vals[i])+'，查看明细')}" aria-pressed="${selected&&periodOpen[kind]}" data-period-key="${esc(key)}"><title>${esc(title+' · '+exactTime(vals[i]))}</title><rect x="${Math.max(0,xx-hitW/2)}" y="${top-12}" width="${Math.min(hitW,w-Math.max(0,xx-hitW/2))}" height="${H-top+2}" fill="transparent"/><circle cx="${xx}" cy="${yy}" r="4"/><text x="${xx}" y="${bottom+12}" transform="rotate(-55 ${xx} ${bottom+12})" text-anchor="end" class="trend-date">${esc(key)}</text></g>`}).join('');
+ host.style.width=Math.ceil(w)+'px';host.innerHTML=`<svg class="trend-svg" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="group" aria-label="${kind==='daily'?'每日':kind==='weekly'?'每周':'每月'}游玩时长"><g>${grids}</g><polyline class="trend-line" points="${points}"/>${marks}</svg>`;
+ host.querySelectorAll('.trend-node').forEach(g=>{
+  const activate=()=>{const key=g.dataset.periodKey;periodOpen[kind]=!(periodSelection[kind]===key&&periodOpen[kind]);periodSelection[kind]=key;host.querySelectorAll('.trend-node').forEach(n=>{const active=n.dataset.periodKey===key;n.classList.toggle('selected',active);n.setAttribute('aria-pressed',String(active&&periodOpen[kind]))});renderPeriodDetail(kind)};
+  g.addEventListener('click',activate);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+ });
+ scroll.dataset.rangeMode=String(range);
+ if(oldMode!==String(range))requestAnimationFrame(()=>{scroll.scrollLeft=scroll.scrollWidth});
+ else scroll.scrollLeft=oldScroll;
+ renderPeriodDetail(kind);
+}
+function singleDayTimeline(key,sessions){
+ if(!sessions.length)return '<div class="timeline-empty">当天没有会话记录</div>';
+ const sorted=[...sessions].sort((a,b)=>Number(a.startMinute)-Number(b.startMinute)||Number(a.endMinute)-Number(b.endMinute)),lanes=[];
+ const bars=sorted.map((s,i)=>{const start=Math.max(0,Math.min(1440,Number(s.startMinute)||0)),end=Math.max(start,Math.min(1440,Number(s.endMinute)||0));let lane=lanes.findIndex(last=>last<=start);if(lane<0)lane=lanes.length;lanes[lane]=end;const name=s.name||'未知游戏';return `<i class="session" title="${esc(name+' · '+s.startText+'–'+s.endText+' · '+exactTime(s.seconds))}" style="left:${start/14.4}%;width:${Math.max(.15,(end-start)/14.4)}%;top:${5+lane*25}px;background:${colorFor(s.id||name,i)}"><span class="session-name">${esc(name)}</span></i>`}).join('');
+ const hours=Array.from({length:24},(_,i)=>`<span>${String(i).padStart(2,'0')}</span>`).join('');
+ const list=sorted.map(s=>`<div class="daily-session-row"><span>${esc(s.startText||'—')} – ${esc(Number(s.endMinute)===1440?'24:00':s.endText||'—')}</span><b>${esc(s.name||'未知游戏')}</b><span>${exactTime(s.seconds)}</span></div>`).join('');
+ return `<div class="timeline-wrap"><div class="timeline"><div class="time-head"><span>日期</span>${hours}</div><div class="day-row" style="min-height:${Math.max(52,lanes.length*25+10)}px"><div class="day-label">${esc(key)}</div><div class="track">${bars}</div></div></div></div><div class="daily-session-list">${list}</div>`;
+}
+function renderPeriodDetail(kind){
+ const host=$('#'+kind+'Detail'),key=periodSelection[kind];if(!host)return;
+ if(!key||!periodOpen[kind]){host.hidden=true;host.innerHTML='';return}
+ const {start,end}=periodBounds(kind,key),sessions=sessionsIn(start,end),rows=gameRows(sessions),total=sumSeconds(rows),title=periodTitle(kind,key),top=rows[0];
+ host.hidden=false;
+ const summary=`<div class="period-detail-head"><div><b>${esc(title)}</b><p>总时长 ${fullHours(total)} · ${sessions.length} 个会话片段</p></div><button class="chip" type="button" data-close-period>收起</button></div>`;
+ if(kind==='daily'){
+ host.innerHTML=summary+`<div class="daily-top"><span>当日游玩最多的游戏</span><b>${esc(top?.name||'暂无记录')}</b><span>${top?fullHours(top.seconds)+' · '+pct(top.seconds,total):'—'}</span></div><h3>当日会话时间轴</h3>${singleDayTimeline(key,sessions)}`;
+ }else{
+ host.innerHTML=summary+`<div class="pie-layout period-inline"><div class="pie"><canvas id="${kind}DetailPie"></canvas></div><div class="legend period-legend">${rankedLegend(rows)}</div></div>`;
+ drawDonut($('#'+kind+'DetailPie'),rows);
+ }
+ host.querySelector('[data-close-period]').onclick=()=>{periodOpen[kind]=false;renderPeriodDetail(kind);$('#'+kind+'Stage')?.querySelectorAll('.trend-node').forEach(n=>n.setAttribute('aria-pressed','false'))};
+}
+function drawYear(){
+ const years=presentYears();if(!years.includes(selectedYear))selectedYear=years[0]||'';
+ if(!selectedYear)return;
+ const rows=gameRows(sessionsIn(selectedYear+'-01-01',selectedYear+'-12-31')),total=sumSeconds(rows),top=(DATA.yearlyChampions||[]).find(r=>String(r.period)===selectedYear)||rows[0],championTotal=Number(top?.totalSeconds??total),idx=years.indexOf(selectedYear);
+ drawDonut($('#yearPie'),rows);$('#yearLegend').innerHTML=rankedLegend(rows);$('#yearPeriodLabel').textContent=selectedYear+'年';
+ $('#yearPeriodPrev').disabled=idx>=years.length-1;$('#yearPeriodNext').disabled=idx<=0;$('#yearPeriodReset').disabled=idx===0;
+ $('#yearPeriodNote').textContent=selectedYear+'年 · 自然年 GameActivity 会话时长';
+ $('#yearChampionTitle').textContent=selectedYear+' 年年度游戏';
+ $('#yearChampion').innerHTML=top?`<div class="year-winner"><span>年度游玩时长第一</span><strong>${esc(top.name)}</strong><span>${fullHours(top.seconds)} · ${pct(top.seconds,championTotal)}（年度总时长 ${fullHours(championTotal)}）</span></div>`:'<div class="timeline-empty">当年暂无游玩记录</div>';
+ const months=coveredMonths(selectedYear).slice().reverse();
+ $('#yearMonths').innerHTML=months.map(m=>{
+  const mr=gameRows(sessionsIn(m+'-01',monthEnd(m))),winner=(DATA.monthlyChampions||[]).find(r=>r.period===m)||mr[0],mt=Number(winner?.totalSeconds??(DATA.monthly||[]).find(r=>r.month===m)?.seconds??sumSeconds(mr));
+  return `<tr><td>${esc(m)}</td><td>${esc(winner?.name||'暂无记录')}</td><td>${winner?fullHours(winner.seconds):'—'}</td><td>${winner?pct(winner.seconds,mt):'—'}</td><td>${fullHours(mt)}</td></tr>`;
+ }).join('')||'<tr><td colspan="5">暂无月份记录</td></tr>';
+}
+function moveYear(delta){const years=presentYears(),i=years.indexOf(selectedYear);selectedYear=years[delta===null?0:Math.max(0,Math.min(years.length-1,i+delta))]||selectedYear;drawYear()}
+function updateDistributionMonths(){
+ const months=coveredMonths(distributionYear);
+ const select=$('#hourMonth');select.innerHTML='<option value="all">全年</option>'+months.map(m=>`<option value="${esc(m)}">${Number(m.slice(5))}月</option>`).join('');
+ if(distributionMonth!=='all'&&!months.includes(distributionMonth))distributionMonth='all';
+ select.value=distributionMonth;
+}
+function distributionRows(year,month){
+ const source=(DATA.distributionMonths||[]).filter(r=>String(r.month).startsWith(year+'-')&&(month==='all'||r.month===month));
+ return Array.from({length:24},(_,hour)=>({hour,seconds:source.reduce((sum,r)=>sum+Number((r.hourly||[]).find(x=>Number(x.hour)===hour)?.seconds||0),0)}));
+}
+function drawDistribution(){
+ const years=presentYears();if(!years.includes(distributionYear))distributionYear=years[0]||'';
+ if(!distributionYear)return;
+ $('#hourYear').value=distributionYear;
+ updateDistributionMonths();
+ $('#distributionCaption').textContent=distributionMonth==='all'?distributionYear+'年总体':distributionMonth+' 月度分布';
+ drawHourlyRadial($('#hourly'),distributionRows(distributionYear,distributionMonth));
 }
 
 function render(){const t=DATA.totals||{};$('#status').textContent=`更新 ${new Date(DATA.generatedAt).toLocaleString('zh-CN',{hour12:false})} · ${DATA.sessionCount||0} 个会话`;
 $('#content').className='';$('#content').innerHTML=`<section class="metrics-grid"><article class="card metric"><small>Last 7 Days</small><b>${h(t.last7DaysSeconds)}</b><span>最近 7 个自然日</span></article><article class="card metric"><small>This Month</small><b>${h(t.currentMonthSeconds)}</b><span>${DATA.currentMonth||''}</span></article><article class="card metric"><small>This Year</small><b>${h(t.currentYearSeconds)}</b><span>${DATA.currentYear||''}</span></article></section>
-<section class="card section"><div class="section-head"><div><h2>每日游玩时长</h2><p>折线图 · 可查看全部历史；数据较多时拖动下方滑条</p></div><div class="controls"><button class="chip active" data-range-group="daily" data-range="30">30日</button><button class="chip" data-range-group="daily" data-range="90">90日</button><button class="chip" data-range-group="daily" data-range="365">1年</button><button class="chip" data-range-group="daily" data-range="all">全部</button></div></div><div class="chart-scroll" id="dailyScroll"><div class="chart tall chart-stage" id="dailyStage"><canvas id="daily"></canvas></div></div></section>
-<section class="card section"><div class="section-head"><div><h2>每周游玩时长</h2><p>折线图 · 周一到周日</p></div><div class="controls"><button class="chip active" data-range-group="weekly" data-range="16">16周</button><button class="chip" data-range-group="weekly" data-range="52">52周</button><button class="chip" data-range-group="weekly" data-range="all">全部</button></div></div><div class="chart-scroll" id="weeklyScroll"><div class="chart chart-stage" id="weeklyStage"><canvas id="weekly"></canvas></div></div></section>
-<section class="card section"><div class="section-head"><div><h2>每月游玩时长</h2><p>折线图 · 按自然月汇总</p></div><div class="controls"><button class="chip active" data-range-group="monthly" data-range="18">18月</button><button class="chip" data-range-group="monthly" data-range="36">36月</button><button class="chip" data-range-group="monthly" data-range="all">全部</button></div></div><div class="chart-scroll" id="monthlyScroll"><div class="chart chart-stage" id="monthlyStage"><canvas id="monthly"></canvas></div></div></section>
-<section class="card section period-pie week-wide"><div class="section-head"><div><h2>7日游戏时长</h2><p id="last7PeriodNote"></p></div><div class="pie-period-nav"><button class="chip" id="last7PeriodPrev" aria-label="前7日" title="前7日">←</button><span class="pie-period-label" id="last7PeriodLabel" aria-live="polite"></span><button class="chip" id="last7PeriodNext" aria-label="后7日" title="后7日">→</button><button class="chip pie-period-reset" id="last7PeriodReset">回到最近7日</button></div></div><div class="pie-layout"><div class="pie"><canvas id="last7Pie"></canvas></div><div class="legend" id="last7Legend"></div></div></section>
-<div class="period-pair"><section class="card section period-pie"><div class="section-head"><div><h2>每月游戏时长</h2><p id="monthPeriodNote"></p></div><div class="pie-period-nav"><button class="chip" id="monthPeriodPrev" aria-label="上一月" title="上一月">←</button><span class="pie-period-label" id="monthPeriodLabel" aria-live="polite"></span><button class="chip" id="monthPeriodNext" aria-label="下一月" title="下一月">→</button><button class="chip pie-period-reset" id="monthPeriodReset">回到本月</button></div></div><div class="pie-layout"><div class="pie"><canvas id="monthPie"></canvas></div><div class="legend" id="monthLegend"></div></div></section><section class="card section"><div class="section-head"><div><h2>每月月度游戏</h2><p>每个有 GameActivity 记录的月份 · 当月游玩时长第一</p></div></div><div class="record-list">${championHistory(DATA.monthlyChampions||[])}</div></section></div>
-<div class="period-pair"><section class="card section period-pie"><div class="section-head"><div><h2>每年游戏时长</h2><p id="yearPeriodNote"></p></div><div class="pie-period-nav"><button class="chip" id="yearPeriodPrev" aria-label="上一年" title="上一年">←</button><span class="pie-period-label" id="yearPeriodLabel" aria-live="polite"></span><button class="chip" id="yearPeriodNext" aria-label="下一年" title="下一年">→</button><button class="chip pie-period-reset" id="yearPeriodReset">回到本年</button></div></div><div class="pie-layout"><div class="pie"><canvas id="yearPie"></canvas></div><div class="legend" id="yearLegend"></div></div></section><section class="card section"><div class="section-head"><div><h2>每年年度游戏</h2><p>每个有 GameActivity 记录的年份 · 当年游玩时长第一</p></div></div><div class="record-list">${championHistory(DATA.yearlyChampions||[])}</div></section></div>
-<section class="card section"><div class="section-head"><div><h2>一天中的游玩分布</h2><p>24 小时极坐标时钟图 · 可切换总体或任意月份</p></div><select class="dist-select" id="hourMonth">${distOptions()}</select></div><div class="chart radial"><canvas id="hourly"></canvas></div></section>
+<section class="card section"><div class="section-head"><div><h2>每日游玩时长</h2><p>点击任意日期节点展开当日会话与游玩最多的游戏；左右滑动查看全部标签</p></div><div class="controls"><button class="chip active" data-range-group="daily" data-range="7">7日</button><button class="chip" data-range-group="daily" data-range="30">30日</button><button class="chip" data-range-group="daily" data-range="all">全部</button></div></div><div class="chart-scroll" id="dailyScroll"><div class="chart tall chart-stage" id="dailyStage"></div></div><div class="period-detail" id="dailyDetail" hidden></div></section>
+<section class="card section"><div class="section-head"><div><h2>每周游玩时长</h2><p>周一至周日 · 节点日期为周起始日，点击查看当周游戏时长构成</p></div><div class="controls"><button class="chip active" data-range-group="weekly" data-range="12">12周</button><button class="chip" data-range-group="weekly" data-range="24">24周</button><button class="chip" data-range-group="weekly" data-range="all">全部</button></div></div><div class="chart-scroll" id="weeklyScroll"><div class="chart chart-stage" id="weeklyStage"></div></div><div class="period-detail" id="weeklyDetail" hidden></div></section>
+<section class="card section"><div class="section-head"><div><h2>每月游玩时长</h2><p>自然月 · 点击任意月份查看该月游戏时长构成</p></div><div class="controls"><button class="chip active" data-range-group="monthly" data-range="6">6月</button><button class="chip" data-range-group="monthly" data-range="12">12月</button><button class="chip" data-range-group="monthly" data-range="all">全部</button></div></div><div class="chart-scroll" id="monthlyScroll"><div class="chart chart-stage" id="monthlyStage"></div></div><div class="period-detail" id="monthlyDetail" hidden></div></section>
+<div class="period-pair"><section class="card section period-pie"><div class="section-head"><div><h2>每年游戏时长</h2><p id="yearPeriodNote"></p></div><div class="pie-period-nav"><button class="chip" id="yearPeriodPrev" aria-label="上一年" title="上一年">←</button><span class="pie-period-label" id="yearPeriodLabel" aria-live="polite"></span><button class="chip" id="yearPeriodNext" aria-label="下一年" title="下一年">→</button><button class="chip pie-period-reset" id="yearPeriodReset">回到最新年份</button></div></div><div class="pie-layout"><div class="pie"><canvas id="yearPie"></canvas></div><div class="legend period-legend" id="yearLegend"></div></div></section><section class="card section"><div class="section-head"><div><h2 id="yearChampionTitle">当年年度游戏</h2><p>与左侧年份同步 · 年度第一及该年月度成绩</p></div></div><div id="yearChampion"></div><h3 class="year-month-title">月度成绩</h3><div class="year-month-table-wrap"><table class="year-month-table"><thead><tr><th>月份</th><th>月度游戏</th><th>时长</th><th>占比</th><th>月总时长</th></tr></thead><tbody id="yearMonths"></tbody></table></div></section></div>
+<section class="card section"><div class="section-head"><div><h2>一天中的游玩分布</h2><p id="distributionCaption">按年份及月份查看 24 小时分布</p></div><div class="distribution-controls"><select class="dist-select" id="hourYear" aria-label="选择年份">${yearOptions(presentYears())}</select><select class="dist-select" id="hourMonth" aria-label="选择月份"><option value="all">全年</option></select></div></div><div class="chart radial"><canvas id="hourly"></canvas></div></section>
 <section class="card section"><div class="section-head"><div><h2>14 日会话时间轴</h2><p>甘特式时间轴 · 可前后切换 14 日日期窗口</p></div><div class="controls"><button class="chip" id="timelinePrev">← 前14日</button><span class="chip active" id="timelineRange" style="cursor:default"></span><button class="chip" id="timelineNext">后14日 →</button></div></div><div class="timeline-wrap" id="timeline"></div><div class="footnote">说明：本统计页统一只使用 2026-03-01 及之后的 GameActivity 数据；更早记录仍保留在 Playnite/GameActivity 中，但不会进入本页任何数字、折线、月/年榜、构成图、时段分布或时间轴。CHUNITHM / maimai 的 YMKF Sync 补差会话继续排除。统计起点：${esc(DATA.analyticsStart||DATA.coverageStart||'2026-03-01')}。</div></section>`;
-const redraw=()=>{const dailyRows=rangeRows(DATA.daily||[],dailyRange),weeklyRows=rangeRows(DATA.weekly||[],weeklyRange),monthlyRows=rangeRows(DATA.monthly||[],monthlyRange);configureLineScroller('#dailyScroll','#dailyStage',dailyRows.length,dailyRange,18);configureLineScroller('#weeklyScroll','#weeklyStage',weeklyRows.length,weeklyRange,30);configureLineScroller('#monthlyScroll','#monthlyStage',monthlyRows.length,monthlyRange,46);drawLine($('#daily'),dailyRows,r=>shortDate(r.date),r=>r.date);drawLine($('#weekly'),weeklyRows,r=>r.label||shortDate(r.start),r=>`周 ${r.start}`);drawLine($('#monthly'),monthlyRows,r=>r.label||r.month,r=>r.month);drawPeriodPies();const hm=$('#hourMonth')?.value||'all';drawHourlyRadial($('#hourly'),distRows('hourly',hm));renderTimeline()};
-bindPiePeriods();redraw();document.querySelectorAll('[data-range-group]').forEach(b=>b.onclick=()=>{const group=b.dataset.rangeGroup,raw=b.dataset.range,value=raw==='all'?'all':Number(raw);if(group==='daily')dailyRange=value;else if(group==='weekly')weeklyRange=value;else if(group==='monthly')monthlyRange=value;setRangeButtons(group,value);redraw()});$('#timelinePrev').onclick=()=>{timelinePage++;renderTimeline()};$('#timelineNext').onclick=()=>{timelinePage=Math.max(0,timelinePage-1);renderTimeline()};$('#hourMonth').onchange=redraw;window.addEventListener('resize',()=>{clearTimeout(window.__statResize);window.__statResize=setTimeout(redraw,100)})}
-fetch('../data/gameactivity-stats.json?v=1.19.1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{DATA=d;render()}).catch(e=>{$('#content').className='loading';$('#content').innerHTML=`统计数据尚未生成。请运行最新 RUN_SYNC。<br><small>${esc(e.message)}</small>`;$('#status').textContent='等待同步'});
+const redraw=()=>{drawRangeChart('daily',dailyRange);drawRangeChart('weekly',weeklyRange);drawRangeChart('monthly',monthlyRange);drawYear();drawDistribution();renderTimeline()};
+$('#yearPeriodPrev').onclick=()=>moveYear(1);$('#yearPeriodNext').onclick=()=>moveYear(-1);$('#yearPeriodReset').onclick=()=>moveYear(null);
+$('#hourYear').onchange=e=>{distributionYear=e.target.value;distributionMonth='all';drawDistribution()};$('#hourMonth').onchange=e=>{distributionMonth=e.target.value;drawDistribution()};
+redraw();
+document.querySelectorAll('[data-range-group]').forEach(b=>b.onclick=()=>{const group=b.dataset.rangeGroup,raw=b.dataset.range,value=raw==='all'?'all':Number(raw);
+ if(group==='daily')dailyRange=value;else if(group==='weekly')weeklyRange=value;else if(group==='monthly')monthlyRange=value;
+ setRangeButtons(group,value);drawRangeChart(group,value);
+});
+$('#timelinePrev').onclick=()=>{timelinePage++;renderTimeline()};$('#timelineNext').onclick=()=>{timelinePage=Math.max(0,timelinePage-1);renderTimeline()};
+window.addEventListener('resize',()=>{clearTimeout(window.__statResize);window.__statResize=setTimeout(redraw,100)})}
+fetch('../data/gameactivity-stats.json?v=1.22.1',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{DATA=d;render()}).catch(e=>{$('#content').className='loading';$('#content').innerHTML=`统计数据尚未生成。请运行最新 RUN_SYNC。<br><small>${esc(e.message)}</small>`;$('#status').textContent='等待同步'});
 </script></body></html>
