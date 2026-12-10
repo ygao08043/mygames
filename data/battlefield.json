@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "build":  "v1.22.2",
-    "generatedAt":  "2026-12-10T19:36:33.1055177+08:00",
+    "generatedAt":  "2026-12-10T20:39:25.9732534+08:00",
     "eaId":  "PIANOYMKF",
     "platform":  "pc",
     "source":  {
@@ -15,8 +15,8 @@
                               "key":  "bf1",
                               "title":  "Battlefield 1",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-10T19:36:33.1055177+08:00",
-                              "endpoint":  "https://api.gametools.network/bf1/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
+                              "updatedAt":  "2026-12-10T20:39:25.9732534+08:00",
+                              "endpoint":  "https://api.gametools.network/bf1/stats/?playerid=1007369860725\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
                                               "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
@@ -8413,7 +8413,7 @@
                               "key":  "bfv",
                               "title":  "Battlefield V",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-10T19:36:33.1055177+08:00",
+                              "updatedAt":  "2026-12-10T20:39:25.9732534+08:00",
                               "endpoint":  "https://api.gametools.network/bfv/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
@@ -10105,6 +10105,54 @@
                                                                               "shotsHit":  0,
                                                                               "accuracy":  0.0,
                                                                               "hitVKills":  0.0
+                                                                          }
+                                                                      ]
+                                                      },
+                                          "classes":  {
+                                                          "userId":  1015988860725,
+                                                          "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
+                                                          "userName":  "PIANOYMKF",
+                                                          "id":  1007369860725,
+                                                          "classes":  [
+                                                                          {
+                                                                              "className":  "Assault",
+                                                                              "score":  0,
+                                                                              "kills":  0,
+                                                                              "kpm":  0.0,
+                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Assault.png",
+                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Assault.png",
+                                                                              "timePlayed":  "0:00:00",
+                                                                              "secondsPlayed":  0
+                                                                          },
+                                                                          {
+                                                                              "className":  "Medic",
+                                                                              "score":  0,
+                                                                              "kills":  0,
+                                                                              "kpm":  0.0,
+                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Medic.png",
+                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Medic.png",
+                                                                              "timePlayed":  "0:00:00",
+                                                                              "secondsPlayed":  0
+                                                                          },
+                                                                          {
+                                                                              "className":  "Recon",
+                                                                              "score":  0,
+                                                                              "kills":  0,
+                                                                              "kpm":  0.0,
+                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Recon.png",
+                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Recon.png",
+                                                                              "timePlayed":  "0:00:00",
+                                                                              "secondsPlayed":  0
+                                                                          },
+                                                                          {
+                                                                              "className":  "Support",
+                                                                              "score":  0,
+                                                                              "kills":  0,
+                                                                              "kpm":  0.0,
+                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Support.png",
+                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Support.png",
+                                                                              "timePlayed":  "0:00:00",
+                                                                              "secondsPlayed":  0
                                                                           }
                                                                       ]
                                                       },
@@ -12637,55 +12685,7 @@
                                                       "platoons":  [
 
                                                                    ]
-                                                  },
-                                          "classes":  {
-                                                          "userId":  1015988860725,
-                                                          "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
-                                                          "userName":  "PIANOYMKF",
-                                                          "id":  1007369860725,
-                                                          "classes":  [
-                                                                          {
-                                                                              "className":  "Assault",
-                                                                              "score":  0,
-                                                                              "kills":  0,
-                                                                              "kpm":  0.0,
-                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Assault.png",
-                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Assault.png",
-                                                                              "timePlayed":  "0:00:00",
-                                                                              "secondsPlayed":  0
-                                                                          },
-                                                                          {
-                                                                              "className":  "Medic",
-                                                                              "score":  0,
-                                                                              "kills":  0,
-                                                                              "kpm":  0.0,
-                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Medic.png",
-                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Medic.png",
-                                                                              "timePlayed":  "0:00:00",
-                                                                              "secondsPlayed":  0
-                                                                          },
-                                                                          {
-                                                                              "className":  "Recon",
-                                                                              "score":  0,
-                                                                              "kills":  0,
-                                                                              "kpm":  0.0,
-                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Recon.png",
-                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Recon.png",
-                                                                              "timePlayed":  "0:00:00",
-                                                                              "secondsPlayed":  0
-                                                                          },
-                                                                          {
-                                                                              "className":  "Support",
-                                                                              "score":  0,
-                                                                              "kills":  0,
-                                                                              "kpm":  0.0,
-                                                                              "image":  "https://cdn.gametools.network/classes/bf5/white/Support.png",
-                                                                              "altImage":  "https://cdn.gametools.network/classes/bf5/black/Support.png",
-                                                                              "timePlayed":  "0:00:00",
-                                                                              "secondsPlayed":  0
-                                                                          }
-                                                                      ]
-                                                      }
+                                                  }
                                       },
                               "error":  null,
                               "dataQuality":  "online",
@@ -12879,7 +12879,7 @@
                               "key":  "bf6",
                               "title":  "Battlefield 6",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-10T19:36:33.1055177+08:00",
+                              "updatedAt":  "2026-12-10T20:39:25.9732534+08:00",
                               "endpoint":  "https://api.gametools.network/bf6/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false\u0026skip_battlelog=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
@@ -17452,5 +17452,5 @@
                           }
               },
     "playniteTotalSeconds":  1020916,
-    "playniteCapturedAt":  "2026-12-10T19:38:48.6776164+08:00"
+    "playniteCapturedAt":  "2026-12-10T20:41:39.0939310+08:00"
 }
