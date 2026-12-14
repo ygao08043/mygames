@@ -29,6 +29,16 @@
   }
 
   function thumb(name, type, group) {
+    // YMKF_LOCAL_WORK_COVERS_20261214
+    // These three covers are bundled with the source and deployed on every sync.
+    if (type === 'manga' && /^我的女友棒极[啦了][！!]?$/.test(name)) {
+      return 'assets/playnite/works-covers/girlfriend-manga.jpg';
+    }
+    if (name === '西游记') {
+      if (type === 'tv') return 'assets/playnite/works-covers/journey-west-tv.jpg';
+      if (type === 'books') return 'assets/playnite/works-covers/journey-west-book.jpg';
+    }
+
     const suffix = type === 'books' ? ' 书籍 封面' :
       type === 'manga' ? ' 漫画 封面' :
       type === 'tv' ? ' 电视剧 海报' :

@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "build":  "v1.22.2",
-    "generatedAt":  "2026-12-13T18:50:52.7650729+08:00",
+    "generatedAt":  "2026-12-14T13:38:40.7461356+08:00",
     "eaId":  "PIANOYMKF",
     "platform":  "pc",
     "source":  {
@@ -15,7 +15,7 @@
                               "key":  "bf1",
                               "title":  "Battlefield 1",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-13T18:50:52.7650729+08:00",
+                              "updatedAt":  "2026-12-14T13:38:40.7461356+08:00",
                               "endpoint":  "https://api.gametools.network/bf1/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
@@ -8405,7 +8405,7 @@
                                       },
                               "error":  null,
                               "dataQuality":  "online",
-                              "playniteSeconds":  397636,
+                              "playniteSeconds":  397680,
                               "playniteName":  "Battlefield 1",
                               "playniteId":  "901a387c-5431-4985-89b3-128142b21167"
                           },
@@ -8413,8 +8413,8 @@
                               "key":  "bfv",
                               "title":  "Battlefield V",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-13T18:50:52.7650729+08:00",
-                              "endpoint":  "https://api.gametools.network/bfv/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false",
+                              "updatedAt":  "2026-12-14T13:38:40.7461356+08:00",
+                              "endpoint":  "https://api.gametools.network/bfv/stats/?playerid=1007369860725\u0026platform=pc\u0026format_values=false",
                               "profile":  {
                                               "userName":  "PIANOYMKF",
                                               "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
@@ -12863,7 +12863,7 @@
                                  "intervals":  [
 
                                                ],
-                                 "error":  "api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false · 远程服务器返回错误: (404) 未找到。 | jp-api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false · 远程服务器返回错误: (502) 错误的网关。 | api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false\u0026skip_battlelog=false · Empty or all-zero player profile | jp-api.gametools.network · name=PIANOYMKF\u0026platform=p...",
+                                 "error":  "api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false · 远程服务器返回错误: (404) 未找到。 | jp-api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false · 远程服务器返回错误: (502) 错误的网关。 | api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_values=false\u0026skip_battlelog=false · 远程服务器返回错误: (404) 未找到。 | jp-api.gametools.network · name=PIANOYMKF\u0026platform=pc\u0026format_va...",
                                  "backup":  {
                                                 "provider":  "Tracker.gg",
                                                 "kind":  "user-supplied offline DOCX snapshot",
@@ -12879,11 +12879,11 @@
                               "key":  "bf6",
                               "title":  "Battlefield 6",
                               "status":  "ok",
-                              "updatedAt":  "2026-12-13T18:50:52.7650729+08:00",
-                              "endpoint":  "https://api.gametools.network/bf6/stats/?name=PIANOYMKF\u0026platform=pc\u0026format_values=false\u0026skip_battlelog=false",
+                              "updatedAt":  "2026-12-14T13:38:40.7461356+08:00",
+                              "endpoint":  "https://api.gametools.network/bf6/stats/?nucleus_id=1015988860725\u0026platform=pc\u0026format_values=false\u0026playerid=1007369860725",
                               "profile":  {
-                                              "userName":  "PIANOYMKF",
-                                              "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
+                                              "userName":  "",
+                                              "avatar":  "",
                                               "rank":  null,
                                               "secondsPlayed":  239703,
                                               "kills":  1460,
@@ -12931,8 +12931,8 @@
                                             ],
                               "raw":  {
                                           "userId":  "1015988860725",
-                                          "avatar":  "https://eaavatarservice.akamaized.net/production/avatar/prod/userAvatar/47880937/416x416.JPEG",
-                                          "userName":  "PIANOYMKF",
+                                          "avatar":  null,
+                                          "userName":  null,
                                           "id":  "1007369860725",
                                           "humanPrecentage":  55.48,
                                           "score":  558320,
@@ -17451,6 +17451,6 @@
                               "playniteId":  "755257c8-8508-4fd1-9bfd-8be1de672318"
                           }
               },
-    "playniteTotalSeconds":  1020916,
-    "playniteCapturedAt":  "2026-12-13T18:53:16.5290168+08:00"
+    "playniteTotalSeconds":  1020960,
+    "playniteCapturedAt":  "2026-12-14T13:40:55.3338946+08:00"
 }

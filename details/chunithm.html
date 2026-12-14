@@ -134,7 +134,7 @@ function renderTrend(){const items=getTrendItems();const specs=['countryRating',
 
 function renderMonths(){const host=document.querySelector('#monthBars'),items=DATA.monthlyTracks||[],max=Math.max(1,...items.flatMap(x=>[x.country,x.rin]));host.innerHTML=items.map(x=>`<div class="month"><div class="cols"><i class="country-bar" title="国服 ${x.country} 条 LXNS API 曲目记录" style="height:${Math.max(2,x.country/max*155)}px"></i><i class="rin-bar" title="RIN ${x.rin} 条 playlog" style="height:${Math.max(2,x.rin/max*155)}px"></i></div><b>国 ${x.country} · R ${x.rin}</b><small>${esc(x.month)}</small></div>`).join('')}
 function renderAbility(){document.querySelector('#abilityList').innerHTML=(DATA.ability||[]).map(a=>`<div class="ability-row"><div class="ability-name">${esc(a.name)}</div><div class="bar"><i style="width:${Math.max(0,Math.min(100,a.p25))}%"></i></div><div class="ability-val">${Number(a.p25).toFixed(2)}%</div></div>`).join('')}
-function exactConstant(t){const v=t&&t.ds;return v!==null&&v!==undefined&&Number.isFinite(Number(v))?Number(v).toFixed(1):'—'}
+function exactConstant(t){const v=t&&t.ds;if(v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>0)return Number(v).toFixed(1);const lv=String(t?.difficulty??'').trim();return /^(?:[1-9]|1[0-9])\+?$/.test(lv)?'Lv. '+lv:'—'}
 const CHUNI_DIFF=['BASIC','ADVANCED','EXPERT','MASTER','ULTIMA'];
 function chuniDiffName(t){const i=Number(t&&t.levelIndex);return Number.isInteger(i)&&CHUNI_DIFF[i]?CHUNI_DIFF[i]:('Lv.'+(Number.isFinite(i)?i:'?'))}
 function chuniStatusKey(t){if(isAjc(t))return 'AJC';if(t&&t.aj)return 'AJ';if(t&&t.fc)return 'FC';if(t&&t.clear)return 'CLEAR';return '—'}
@@ -163,30 +163,31 @@ function renderB30(){
   const note=document.querySelector('#b30Note');if(note)note.textContent=rows.length===30?`B30 平均 ${ratingFmt(shown)} · 第 30 名 ${trackRatingFmt(b30)}`:`当前仅 ${rows.length} 张谱面具有可计算 Rating`;
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#'+b.dataset.tab).classList.add('active')});document.querySelector('#search').addEventListener('input',renderTracks);['diffType','levelFilter','statusFilter'].forEach(id=>document.querySelector('#'+id).addEventListener('change',renderTracks));function setTrackSort(key){if(trackSort===key)trackSortDir=trackSortDir==='desc'?'asc':'desc';else{trackSort=key;trackSortDir='desc'}const labels={rating:'Rating',score:'Score',constant:'定数',playCount:'游玩次数'};document.querySelectorAll('[data-track-sort]').forEach(x=>{const active=trackSort===x.dataset.trackSort;x.classList.toggle('active',active);x.textContent=labels[x.dataset.trackSort]+' '+(active?(trackSortDir==='desc'?'↓':'↑'):'↕')});renderTracks()}document.querySelectorAll('[data-track-sort]').forEach(b=>b.onclick=()=>setTrackSort(b.dataset.trackSort));document.querySelectorAll('.trend-mode').forEach(b=>b.onclick=()=>toggleTrendLine(b.dataset.line));
-const MATE_URL='https://raw.githubusercontent.com/zvuc/otoge-db/master/chunithm/data/music-ex.json';
+// YMKF_MATE_ARCHIVE_CONSTANTS_20261214: pinned local MATE data, not the current JP version.
+const MATE_URL='../data/rhythm/chunithm-mate-constants.json?v=20261214';
 function mateKey(id,lev){return String(id)+'|'+String(lev)}
+function mateTitle(s){return String(s??'').normalize('NFKC').trim().toLowerCase()}
 async function hydrateMateRatings(d){
-  const tracks=Array.isArray(d&&d.tracks)?d.tracks:[];
-  const missing=tracks.filter(x=>trackRatingValue(x)===null);
-  if(!missing.length)return d;
+  if(!d)return d;
   try{
-    const r=await fetch(MATE_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('MATE '+r.status);
-    const songs=await r.json(),byKey=new Map(),byTitle=new Map();
-    const defs=['lev_bas_i','lev_adv_i','lev_exp_i','lev_mas_i','lev_ult_i'];
-    for(const s of (Array.isArray(songs)?songs:[])){
-      for(let lev=0;lev<defs.length;lev++){
-        const raw=s&&s[defs[lev]];if(raw===null||raw===undefined||raw==='')continue;
-        const ds=Number(raw);if(!Number.isFinite(ds))continue;
-        byKey.set(mateKey(s.id,lev),ds);
-        if(s.title)byTitle.set(String(s.title).trim().toLowerCase()+'|'+lev,ds);
+    const r=await fetch(MATE_URL,{cache:'no-cache'});if(!r.ok)throw new Error('MATE archive '+r.status);
+    const map=(await r.json()).charts||{};
+    const tracks=Array.isArray(d.tracks)?d.tracks:[];
+    const rows=[...tracks,...(d.recent||[]),...(d.monthlyDetails||[]).flatMap(m=>m.records||[]),...(d.monthlyAjAjcMilestones||[]).map(m=>m.row)];
+    const trackSet=new Set(tracks);
+    for(const x of rows){
+      if(!x)continue;
+      const entry=map[mateKey(x.id,x.levelIndex)];
+      if(!entry||mateTitle(x.title)!==mateTitle(entry[0])||!Number.isFinite(entry[1])||entry[1]<=0)continue;
+      x.ds=entry[1];x.constantVersion='MATE';
+      // Best-chart rating can be derived from the restored constant; recorded historical ratings stay intact.
+      if(trackSet.has(x)||(x.rating==null||x.rating==='')){
+        if(x.score!=null&&x.score!==''&&Number.isFinite(Number(x.score))){
+          const v=Math.max(0,x.ds+scoreBonus(x.score));x.rating=Math.floor((v+1e-9)*100)/100;
+        }
       }
     }
-    for(const x of tracks){
-      let ds=byKey.get(mateKey(x.id,x.levelIndex));
-      if(ds===undefined&&x.title)ds=byTitle.get(String(x.title).trim().toLowerCase()+'|'+String(x.levelIndex));
-      if(ds!==undefined&&Number.isFinite(Number(ds))){x.ds=Number(ds);const v=Math.max(0,Number(ds)+scoreBonus(x.score));x.rating=Math.floor((v+1e-9)*100)/100;x.constantVersion='MATE'}
-    }
-  }catch(e){console.warn('MATE rating fallback failed',e)}
+  }catch(e){console.warn('MATE local archive unavailable; keeping existing values',e)}
   return d;
 }
 fetch('../data/rhythm/chunithm.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(hydrateMateRatings).then(d=>{DATA=d;initTrackFilters();render()}).catch(e=>{document.body.innerHTML='<div class="wrap"><div class="empty">CHUNITHM 数据加载失败：'+esc(e.message)+'</div></div>'});

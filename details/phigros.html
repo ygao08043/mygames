@@ -107,6 +107,11 @@ async function hydratePhigrosCovers(d){
     const r=await fetch('../data/rhythm/phigros-covers.json?v=fix5',{cache:'no-cache'});
     if(r.ok)covers=(await r.json()).covers||{};
   }catch(_){}
+  // YMKF_PHIGROS_LOCAL_COVERS_20261214
+  try{
+    const r=await fetch('../data/rhythm/phigros-cover-pins.json?v=20261214',{cache:'no-cache'});
+    if(r.ok)covers={...covers,...((await r.json()).covers||{})};
+  }catch(_){}
   let changed=false;
   for(const x of [...(d.phi3||[]),...(d.best27||[]),...(d.scores||[])]){
     if(!x)continue;
