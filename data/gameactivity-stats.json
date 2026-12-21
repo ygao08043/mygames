@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "build":  "v1.22.2",
-    "generatedAt":  "2026-12-15T21:40:10.8387061+08:00",
+    "generatedAt":  "2026-12-21T23:49:24.2713677+08:00",
     "source":  {
                    "provider":  "Playnite GameActivity",
                    "fields":  [
@@ -14,22 +14,22 @@
                },
     "analyticsStart":  "2026-03-01",
     "coverageStart":  "2026-03-01",
-    "coverageEnd":  "2026-12-15",
-    "sessionCount":  2071,
+    "coverageEnd":  "2026-12-21",
+    "sessionCount":  2107,
     "syntheticSessionCount":  4,
     "currentMonth":  "2026-12",
     "currentYear":  "2026",
     "totals":  {
-                   "recordedSeconds":  4530439,
-                   "last7DaysSeconds":  90911,
-                   "currentMonthSeconds":  220239,
-                   "currentYearSeconds":  4530439,
-                   "activeDays":  289
+                   "recordedSeconds":  4562798,
+                   "last7DaysSeconds":  50758,
+                   "currentMonthSeconds":  265277,
+                   "currentYearSeconds":  4562798,
+                   "activeDays":  295
                },
     "daily":  [
                   {
                       "date":  "2026-03-01",
-                      "seconds":  39334
+                      "seconds":  39333
                   },
                   {
                       "date":  "2026-03-02",
@@ -789,7 +789,7 @@
                   },
                   {
                       "date":  "2026-09-07",
-                      "seconds":  27164
+                      "seconds":  15640
                   },
                   {
                       "date":  "2026-09-08",
@@ -885,11 +885,11 @@
                   },
                   {
                       "date":  "2026-10-01",
-                      "seconds":  23122
+                      "seconds":  17186
                   },
                   {
                       "date":  "2026-10-02",
-                      "seconds":  14431
+                      "seconds":  19213
                   },
                   {
                       "date":  "2026-10-03",
@@ -1185,14 +1185,38 @@
                   },
                   {
                       "date":  "2026-12-15",
-                      "seconds":  5720
+                      "seconds":  7325
+                  },
+                  {
+                      "date":  "2026-12-16",
+                      "seconds":  4460
+                  },
+                  {
+                      "date":  "2026-12-17",
+                      "seconds":  5005
+                  },
+                  {
+                      "date":  "2026-12-18",
+                      "seconds":  3331
+                  },
+                  {
+                      "date":  "2026-12-19",
+                      "seconds":  3286
+                  },
+                  {
+                      "date":  "2026-12-20",
+                      "seconds":  15757
+                  },
+                  {
+                      "date":  "2026-12-21",
+                      "seconds":  11594
                   }
               ],
     "weekly":  [
                    {
                        "start":  "2026-02-23",
                        "label":  "2/23",
-                       "seconds":  39334
+                       "seconds":  39333
                    },
                    {
                        "start":  "2026-03-02",
@@ -1332,7 +1356,7 @@
                    {
                        "start":  "2026-09-07",
                        "label":  "9/7",
-                       "seconds":  106475
+                       "seconds":  94951
                    },
                    {
                        "start":  "2026-09-14",
@@ -1347,7 +1371,7 @@
                    {
                        "start":  "2026-09-28",
                        "label":  "9/28",
-                       "seconds":  129203
+                       "seconds":  128049
                    },
                    {
                        "start":  "2026-10-05",
@@ -1402,14 +1426,19 @@
                    {
                        "start":  "2026-12-14",
                        "label":  "12/14",
-                       "seconds":  14429
+                       "seconds":  47873
+                   },
+                   {
+                       "start":  "2026-12-21",
+                       "label":  "12/21",
+                       "seconds":  11594
                    }
                ],
     "monthly":  [
                     {
                         "month":  "2026-03",
                         "label":  "26/03",
-                        "seconds":  514190
+                        "seconds":  514189
                     },
                     {
                         "month":  "2026-04",
@@ -1439,12 +1468,12 @@
                     {
                         "month":  "2026-09",
                         "label":  "26/09",
-                        "seconds":  447052
+                        "seconds":  435528
                     },
                     {
                         "month":  "2026-10",
                         "label":  "26/10",
-                        "seconds":  406513
+                        "seconds":  405359
                     },
                     {
                         "month":  "2026-11",
@@ -1454,37 +1483,37 @@
                     {
                         "month":  "2026-12",
                         "label":  "26/12",
-                        "seconds":  220239
+                        "seconds":  265277
                     }
                 ],
     "hourly":  [
                    {
                        "hour":  0,
-                       "seconds":  464200
+                       "seconds":  465639
                    },
                    {
                        "hour":  1,
-                       "seconds":  425744
+                       "seconds":  427523
                    },
                    {
                        "hour":  2,
-                       "seconds":  305258
+                       "seconds":  307893
                    },
                    {
                        "hour":  3,
-                       "seconds":  189905
+                       "seconds":  186305
                    },
                    {
                        "hour":  4,
-                       "seconds":  92041
+                       "seconds":  86172
                    },
                    {
                        "hour":  5,
-                       "seconds":  41953
+                       "seconds":  34753
                    },
                    {
                        "hour":  6,
-                       "seconds":  11768
+                       "seconds":  11448
                    },
                    {
                        "hour":  7,
@@ -1496,100 +1525,100 @@
                    },
                    {
                        "hour":  9,
-                       "seconds":  21170
+                       "seconds":  21695
                    },
                    {
                        "hour":  10,
-                       "seconds":  76562
+                       "seconds":  78403
                    },
                    {
                        "hour":  11,
-                       "seconds":  116642
+                       "seconds":  120218
                    },
                    {
                        "hour":  12,
-                       "seconds":  189079
+                       "seconds":  192631
                    },
                    {
                        "hour":  13,
-                       "seconds":  200152
+                       "seconds":  201023
                    },
                    {
                        "hour":  14,
-                       "seconds":  168886
+                       "seconds":  169006
                    },
                    {
                        "hour":  15,
-                       "seconds":  186143
+                       "seconds":  187043
                    },
                    {
                        "hour":  16,
-                       "seconds":  215434
+                       "seconds":  217534
                    },
                    {
                        "hour":  17,
-                       "seconds":  250024
+                       "seconds":  251164
                    },
                    {
                        "hour":  18,
-                       "seconds":  204619
+                       "seconds":  208927
                    },
                    {
                        "hour":  19,
-                       "seconds":  205205
+                       "seconds":  212863
                    },
                    {
                        "hour":  20,
-                       "seconds":  253401
+                       "seconds":  256924
                    },
                    {
                        "hour":  21,
-                       "seconds":  220845
+                       "seconds":  225228
                    },
                    {
                        "hour":  22,
-                       "seconds":  278853
+                       "seconds":  283687
                    },
                    {
                        "hour":  23,
-                       "seconds":  399079
+                       "seconds":  403243
                    }
                ],
     "weekday":  [
                     {
                         "day":  0,
                         "label":  "周一",
-                        "seconds":  645985
+                        "seconds":  646055
                     },
                     {
                         "day":  1,
                         "label":  "周二",
-                        "seconds":  609457
+                        "seconds":  611062
                     },
                     {
                         "day":  2,
                         "label":  "周三",
-                        "seconds":  746287
+                        "seconds":  750747
                     },
                     {
                         "day":  3,
                         "label":  "周四",
-                        "seconds":  669593
+                        "seconds":  668662
                     },
                     {
                         "day":  4,
                         "label":  "周五",
-                        "seconds":  610557
+                        "seconds":  618670
                     },
                     {
                         "day":  5,
                         "label":  "周六",
-                        "seconds":  569253
+                        "seconds":  572539
                     },
                     {
                         "day":  6,
                         "label":  "周日",
-                        "seconds":  679307
+                        "seconds":  695063
                     }
                 ],
     "distributionMonths":  [
@@ -1599,15 +1628,15 @@
                                    "hourly":  [
                                                   {
                                                       "hour":  0,
-                                                      "seconds":  20658
+                                                      "seconds":  22098
                                                   },
                                                   {
                                                       "hour":  1,
-                                                      "seconds":  30691
+                                                      "seconds":  32470
                                                   },
                                                   {
                                                       "hour":  2,
-                                                      "seconds":  20673
+                                                      "seconds":  23682
                                                   },
                                                   {
                                                       "hour":  3,
@@ -1623,7 +1652,7 @@
                                                   },
                                                   {
                                                       "hour":  6,
-                                                      "seconds":  0
+                                                      "seconds":  97
                                                   },
                                                   {
                                                       "hour":  7,
@@ -1635,100 +1664,100 @@
                                                   },
                                                   {
                                                       "hour":  9,
-                                                      "seconds":  0
+                                                      "seconds":  525
                                                   },
                                                   {
                                                       "hour":  10,
-                                                      "seconds":  381
+                                                      "seconds":  2222
                                                   },
                                                   {
                                                       "hour":  11,
-                                                      "seconds":  4175
+                                                      "seconds":  6481
                                                   },
                                                   {
                                                       "hour":  12,
-                                                      "seconds":  10228
+                                                      "seconds":  10268
                                                   },
                                                   {
                                                       "hour":  13,
-                                                      "seconds":  16837
+                                                      "seconds":  17708
                                                   },
                                                   {
                                                       "hour":  14,
-                                                      "seconds":  13727
+                                                      "seconds":  13847
                                                   },
                                                   {
                                                       "hour":  15,
-                                                      "seconds":  19619
+                                                      "seconds":  20519
                                                   },
                                                   {
                                                       "hour":  16,
-                                                      "seconds":  16290
+                                                      "seconds":  18390
                                                   },
                                                   {
                                                       "hour":  17,
-                                                      "seconds":  18896
+                                                      "seconds":  20036
                                                   },
                                                   {
                                                       "hour":  18,
-                                                      "seconds":  6603
+                                                      "seconds":  10911
                                                   },
                                                   {
                                                       "hour":  19,
-                                                      "seconds":  8432
+                                                      "seconds":  16090
                                                   },
                                                   {
                                                       "hour":  20,
-                                                      "seconds":  15961
+                                                      "seconds":  19484
                                                   },
                                                   {
                                                       "hour":  21,
-                                                      "seconds":  3988
+                                                      "seconds":  8371
                                                   },
                                                   {
                                                       "hour":  22,
-                                                      "seconds":  1850
+                                                      "seconds":  6684
                                                   },
                                                   {
                                                       "hour":  23,
-                                                      "seconds":  9168
+                                                      "seconds":  13332
                                                   }
                                               ],
                                    "weekday":  [
                                                    {
                                                        "day":  0,
                                                        "label":  "周一",
-                                                       "seconds":  23375
+                                                       "seconds":  34969
                                                    },
                                                    {
                                                        "day":  1,
                                                        "label":  "周二",
-                                                       "seconds":  47918
+                                                       "seconds":  49523
                                                    },
                                                    {
                                                        "day":  2,
                                                        "label":  "周三",
-                                                       "seconds":  42712
+                                                       "seconds":  47172
                                                    },
                                                    {
                                                        "day":  3,
                                                        "label":  "周四",
-                                                       "seconds":  29445
+                                                       "seconds":  34450
                                                    },
                                                    {
                                                        "day":  4,
                                                        "label":  "周五",
-                                                       "seconds":  26137
+                                                       "seconds":  29468
                                                    },
                                                    {
                                                        "day":  5,
                                                        "label":  "周六",
-                                                       "seconds":  26920
+                                                       "seconds":  30206
                                                    },
                                                    {
                                                        "day":  6,
                                                        "label":  "周日",
-                                                       "seconds":  23732
+                                                       "seconds":  39489
                                                    }
                                                ]
                                },
@@ -1893,15 +1922,15 @@
                                                   },
                                                   {
                                                       "hour":  4,
-                                                      "seconds":  4738
+                                                      "seconds":  2469
                                                   },
                                                   {
                                                       "hour":  5,
-                                                      "seconds":  3600
+                                                      "seconds":  0
                                                   },
                                                   {
                                                       "hour":  6,
-                                                      "seconds":  853
+                                                      "seconds":  786
                                                   },
                                                   {
                                                       "hour":  7,
@@ -1921,11 +1950,11 @@
                                                   },
                                                   {
                                                       "hour":  11,
-                                                      "seconds":  9192
+                                                      "seconds":  10462
                                                   },
                                                   {
                                                       "hour":  12,
-                                                      "seconds":  14420
+                                                      "seconds":  17932
                                                   },
                                                   {
                                                       "hour":  13,
@@ -1991,12 +2020,12 @@
                                                    {
                                                        "day":  3,
                                                        "label":  "周四",
-                                                       "seconds":  63083
+                                                       "seconds":  57147
                                                    },
                                                    {
                                                        "day":  4,
                                                        "label":  "周五",
-                                                       "seconds":  56386
+                                                       "seconds":  61168
                                                    },
                                                    {
                                                        "day":  5,
@@ -2024,23 +2053,23 @@
                                                   },
                                                   {
                                                       "hour":  2,
-                                                      "seconds":  19206
+                                                      "seconds":  18832
                                                   },
                                                   {
                                                       "hour":  3,
-                                                      "seconds":  9399
+                                                      "seconds":  5799
                                                   },
                                                   {
                                                       "hour":  4,
-                                                      "seconds":  3910
+                                                      "seconds":  310
                                                   },
                                                   {
                                                       "hour":  5,
-                                                      "seconds":  3600
+                                                      "seconds":  0
                                                   },
                                                   {
                                                       "hour":  6,
-                                                      "seconds":  444
+                                                      "seconds":  94
                                                   },
                                                   {
                                                       "hour":  7,
@@ -2115,7 +2144,7 @@
                                                    {
                                                        "day":  0,
                                                        "label":  "周一",
-                                                       "seconds":  63912
+                                                       "seconds":  52388
                                                    },
                                                    {
                                                        "day":  1,
@@ -2850,7 +2879,7 @@
                                    "hourly":  [
                                                   {
                                                       "hour":  0,
-                                                      "seconds":  48992
+                                                      "seconds":  48991
                                                   },
                                                   {
                                                       "hour":  1,
@@ -2979,7 +3008,7 @@
                                                    {
                                                        "day":  6,
                                                        "label":  "周日",
-                                                       "seconds":  119373
+                                                       "seconds":  119372
                                                    }
                                                ]
                                }
@@ -2988,54 +3017,44 @@
                            {
                                "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
                                "name":  "CHUNITHM",
-                               "seconds":  29791
-                           },
-                           {
-                               "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
-                               "name":  "雀魂麻将",
-                               "seconds":  23954
-                           },
-                           {
-                               "id":  "e9125710-44f3-4473-a14c-bde806b1ff76",
-                               "name":  "Arcaea",
-                               "seconds":  16086
-                           },
-                           {
-                               "id":  "901a387c-5431-4985-89b3-128142b21167",
-                               "name":  "Battlefield 1",
-                               "seconds":  8969
+                               "seconds":  19280
                            },
                            {
                                "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
                                "name":  "maimai",
-                               "seconds":  5760
+                               "seconds":  12300
+                           },
+                           {
+                               "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                               "name":  "雀魂麻将",
+                               "seconds":  11219
                            },
                            {
                                "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
                                "name":  "osu!",
-                               "seconds":  3271
+                               "seconds":  7597
                            },
                            {
                                "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
                                "name":  "Phigros",
-                               "seconds":  3080
+                               "seconds":  362
                            }
                        ],
     "currentMonthGames":  [
                               {
                                   "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                   "name":  "雀魂麻将",
-                                  "seconds":  76041
+                                  "seconds":  87260
                               },
                               {
                                   "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
                                   "name":  "CHUNITHM",
-                                  "seconds":  46920
+                                  "seconds":  60480
                               },
                               {
                                   "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
                                   "name":  "maimai",
-                                  "seconds":  23940
+                                  "seconds":  36240
                               },
                               {
                                   "id":  "e9125710-44f3-4473-a14c-bde806b1ff76",
@@ -3043,19 +3062,19 @@
                                   "seconds":  23065
                               },
                               {
+                                  "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                                  "name":  "osu!",
+                                  "seconds":  22973
+                              },
+                              {
                                   "id":  "901a387c-5431-4985-89b3-128142b21167",
                                   "name":  "Battlefield 1",
                                   "seconds":  22319
                               },
                               {
-                                  "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
-                                  "name":  "osu!",
-                                  "seconds":  15376
-                              },
-                              {
                                   "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
                                   "name":  "Phigros",
-                                  "seconds":  6800
+                                  "seconds":  7162
                               },
                               {
                                   "id":  "b730c4a7-1f2f-4ec7-aca4-f1df509d18fe",
@@ -3077,12 +3096,12 @@
                              {
                                  "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                  "name":  "雀魂麻将",
-                                 "seconds":  1976606
+                                 "seconds":  1992607
                              },
                              {
                                  "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
                                  "name":  "CHUNITHM",
-                                 "seconds":  861269
+                                 "seconds":  874828
                              },
                              {
                                  "id":  "06a6c4ed-ba26-4185-a08c-2874a521d499",
@@ -3097,7 +3116,7 @@
                              {
                                  "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
                                  "name":  "Phigros",
-                                 "seconds":  147728
+                                 "seconds":  148090
                              },
                              {
                                  "id":  "c263bdfe-2d98-43b9-8f6e-b3335a7ed763",
@@ -3105,29 +3124,29 @@
                                  "seconds":  119317
                              },
                              {
-                                 "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
-                                 "name":  "Goose Goose Duck",
-                                 "seconds":  118410
-                             },
-                             {
                                  "id":  "901a387c-5431-4985-89b3-128142b21167",
                                  "name":  "Battlefield 1",
                                  "seconds":  117097
                              },
                              {
-                                 "id":  "b730c4a7-1f2f-4ec7-aca4-f1df509d18fe",
-                                 "name":  "王者荣耀",
-                                 "seconds":  96936
-                             },
-                             {
                                  "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
                                  "name":  "osu!",
-                                 "seconds":  95322
+                                 "seconds":  102919
                              },
                              {
                                  "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
                                  "name":  "maimai",
-                                 "seconds":  89580
+                                 "seconds":  101880
+                             },
+                             {
+                                 "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
+                                 "name":  "Goose Goose Duck",
+                                 "seconds":  100950
+                             },
+                             {
+                                 "id":  "b730c4a7-1f2f-4ec7-aca4-f1df509d18fe",
+                                 "name":  "王者荣耀",
+                                 "seconds":  96936
                              },
                              {
                                  "id":  "b05c2d25-74a9-4700-9c38-dae8c9cda7e8",
@@ -3252,7 +3271,7 @@
                                            {
                                                "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
                                                "name":  "CHUNITHM",
-                                               "seconds":  166082
+                                               "seconds":  166081
                                            },
                                            {
                                                "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
@@ -3607,7 +3626,7 @@
                                            {
                                                "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
                                                "name":  "Goose Goose Duck",
-                                               "seconds":  48910
+                                               "seconds":  37386
                                            },
                                            {
                                                "id":  "b05c2d25-74a9-4700-9c38-dae8c9cda7e8",
@@ -3680,14 +3699,14 @@
                              "month":  "2026-10",
                              "games":  [
                                            {
+                                               "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                                               "name":  "雀魂麻将",
+                                               "seconds":  114608
+                                           },
+                                           {
                                                "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
                                                "name":  "CHUNITHM",
                                                "seconds":  111497
-                                           },
-                                           {
-                                               "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
-                                               "name":  "雀魂麻将",
-                                               "seconds":  109826
                                            },
                                            {
                                                "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
@@ -3695,14 +3714,14 @@
                                                "seconds":  36419
                                            },
                                            {
-                                               "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
-                                               "name":  "Goose Goose Duck",
-                                               "seconds":  34864
-                                           },
-                                           {
                                                "id":  "901a387c-5431-4985-89b3-128142b21167",
                                                "name":  "Battlefield 1",
                                                "seconds":  29294
+                                           },
+                                           {
+                                               "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
+                                               "name":  "Goose Goose Duck",
+                                               "seconds":  28928
                                            },
                                            {
                                                "id":  "06a6c4ed-ba26-4185-a08c-2874a521d499",
@@ -3827,17 +3846,17 @@
                                            {
                                                "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                                "name":  "雀魂麻将",
-                                               "seconds":  76041
+                                               "seconds":  87260
                                            },
                                            {
                                                "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
                                                "name":  "CHUNITHM",
-                                               "seconds":  46920
+                                               "seconds":  60480
                                            },
                                            {
                                                "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
                                                "name":  "maimai",
-                                               "seconds":  23940
+                                               "seconds":  36240
                                            },
                                            {
                                                "id":  "e9125710-44f3-4473-a14c-bde806b1ff76",
@@ -3845,19 +3864,19 @@
                                                "seconds":  23065
                                            },
                                            {
+                                               "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                                               "name":  "osu!",
+                                               "seconds":  22973
+                                           },
+                                           {
                                                "id":  "901a387c-5431-4985-89b3-128142b21167",
                                                "name":  "Battlefield 1",
                                                "seconds":  22319
                                            },
                                            {
-                                               "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
-                                               "name":  "osu!",
-                                               "seconds":  15376
-                                           },
-                                           {
                                                "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
                                                "name":  "Phigros",
-                                               "seconds":  6800
+                                               "seconds":  7162
                                            },
                                            {
                                                "id":  "b730c4a7-1f2f-4ec7-aca4-f1df509d18fe",
@@ -3879,16 +3898,34 @@
                      ],
     "lastPlayedGames":  [
                             {
+                                "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                                "name":  "雀魂麻将",
+                                "date":  "2026-12-21",
+                                "lastPlayed":  "2026-12-21T15:45:17.0000000"
+                            },
+                            {
+                                "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                                "name":  "osu!",
+                                "date":  "2026-12-21",
+                                "lastPlayed":  "2026-12-21T10:30:41.0000000"
+                            },
+                            {
+                                "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                                "name":  "maimai",
+                                "date":  "2026-12-21",
+                                "lastPlayed":  "2026-12-21T00:59:00.0000000"
+                            },
+                            {
                                 "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
                                 "name":  "CHUNITHM",
-                                "date":  "2026-12-15",
-                                "lastPlayed":  "2026-12-15T16:18:04.4001479"
+                                "date":  "2026-12-20",
+                                "lastPlayed":  "2026-12-20T22:31:00.0000000"
                             },
                             {
                                 "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
                                 "name":  "Phigros",
-                                "date":  "2026-12-14",
-                                "lastPlayed":  "2026-12-14T17:38:18.0000000"
+                                "date":  "2026-12-17",
+                                "lastPlayed":  "2026-12-17T19:36:22.0000000"
                             },
                             {
                                 "id":  "901a387c-5431-4985-89b3-128142b21167",
@@ -3897,28 +3934,10 @@
                                 "lastPlayed":  "2026-12-14T15:59:40.1425970"
                             },
                             {
-                                "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
-                                "name":  "雀魂麻将",
-                                "date":  "2026-12-14",
-                                "lastPlayed":  "2026-12-14T01:02:34.0000000"
-                            },
-                            {
                                 "id":  "e9125710-44f3-4473-a14c-bde806b1ff76",
                                 "name":  "Arcaea",
                                 "date":  "2026-12-12",
                                 "lastPlayed":  "2026-12-12T11:45:30.0000000"
-                            },
-                            {
-                                "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
-                                "name":  "maimai",
-                                "date":  "2026-12-11",
-                                "lastPlayed":  "2026-12-11T21:13:00.0000000"
-                            },
-                            {
-                                "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
-                                "name":  "osu!",
-                                "date":  "2026-12-11",
-                                "lastPlayed":  "2026-12-11T00:29:49.0000000"
                             },
                             {
                                 "id":  "a3908c47-ce9b-40d9-8704-64f182362c83",
@@ -4083,8 +4102,8 @@
                                  "label":  "2026年12月",
                                  "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                  "name":  "雀魂麻将",
-                                 "seconds":  76041,
-                                 "totalSeconds":  220239
+                                 "seconds":  87260,
+                                 "totalSeconds":  265277
                              },
                              {
                                  "period":  "2026-11",
@@ -4097,10 +4116,10 @@
                              {
                                  "period":  "2026-10",
                                  "label":  "2026年10月",
-                                 "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
-                                 "name":  "CHUNITHM",
-                                 "seconds":  111497,
-                                 "totalSeconds":  406513
+                                 "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                                 "name":  "雀魂麻将",
+                                 "seconds":  114608,
+                                 "totalSeconds":  405359
                              },
                              {
                                  "period":  "2026-09",
@@ -4108,7 +4127,7 @@
                                  "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                  "name":  "雀魂麻将",
                                  "seconds":  148168,
-                                 "totalSeconds":  447052
+                                 "totalSeconds":  435528
                              },
                              {
                                  "period":  "2026-08",
@@ -4156,7 +4175,7 @@
                                  "id":  "06a6c4ed-ba26-4185-a08c-2874a521d499",
                                  "name":  "三国杀",
                                  "seconds":  204171,
-                                 "totalSeconds":  514190
+                                 "totalSeconds":  514189
                              }
                          ],
     "yearlyChampions":  [
@@ -4165,13 +4184,13 @@
                                 "label":  "2026年",
                                 "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                                 "name":  "雀魂麻将",
-                                "seconds":  1976606,
-                                "totalSeconds":  4530439
+                                "seconds":  1992607,
+                                "totalSeconds":  4562798
                             }
                         ],
     "timelineWindowDays":  14,
     "timelineStart":  "2026-03-01",
-    "timelineEnd":  "2026-12-15",
+    "timelineEnd":  "2026-12-21",
     "timelineDays":  [
                          {
                              "date":  "2026-03-01",
@@ -5332,6 +5351,30 @@
                          {
                              "date":  "2026-12-15",
                              "label":  "周二"
+                         },
+                         {
+                             "date":  "2026-12-16",
+                             "label":  "周三"
+                         },
+                         {
+                             "date":  "2026-12-17",
+                             "label":  "周四"
+                         },
+                         {
+                             "date":  "2026-12-18",
+                             "label":  "周五"
+                         },
+                         {
+                             "date":  "2026-12-19",
+                             "label":  "周六"
+                         },
+                         {
+                             "date":  "2026-12-20",
+                             "label":  "周日"
+                         },
+                         {
+                             "date":  "2026-12-21",
+                             "label":  "周一"
                          }
                      ],
     "timeline":  [
@@ -5343,7 +5386,7 @@
                          "endMinute":  3.88,
                          "startText":  "00:00",
                          "endText":  "00:03",
-                         "seconds":  233
+                         "seconds":  232
                      },
                      {
                          "date":  "2026-03-01",
@@ -19230,10 +19273,10 @@
                          "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
                          "name":  "Goose Goose Duck",
                          "startMinute":  136.23,
-                         "endMinute":  365.83,
+                         "endMinute":  173.77,
                          "startText":  "02:16",
-                         "endText":  "06:05",
-                         "seconds":  13776
+                         "endText":  "02:53",
+                         "seconds":  2252
                      },
                      {
                          "date":  "2026-09-07",
@@ -21190,10 +21233,20 @@
                          "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
                          "name":  "Goose Goose Duck",
                          "startMinute":  37.85,
-                         "endMinute":  373.38,
+                         "endMinute":  262.18,
                          "startText":  "00:37",
+                         "endText":  "04:22",
+                         "seconds":  13460
+                     },
+                     {
+                         "date":  "2026-10-01",
+                         "id":  "f0a894ed-b3a2-471e-b081-efdf8f0269cd",
+                         "name":  "Goose Goose Duck",
+                         "startMinute":  361.12,
+                         "endMinute":  373.38,
+                         "startText":  "06:01",
                          "endText":  "06:13",
-                         "seconds":  20132
+                         "seconds":  736
                      },
                      {
                          "date":  "2026-10-01",
@@ -21299,11 +21352,11 @@
                          "date":  "2026-10-02",
                          "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
                          "name":  "雀魂麻将",
-                         "startMinute":  778.53,
+                         "startMinute":  698.83,
                          "endMinute":  820.12,
-                         "startText":  "12:58",
+                         "startText":  "11:38",
                          "endText":  "13:40",
-                         "seconds":  2495
+                         "seconds":  7277
                      },
                      {
                          "date":  "2026-10-02",
@@ -27294,6 +27347,366 @@
                          "startText":  "14:42",
                          "endText":  "16:18",
                          "seconds":  5720
+                     },
+                     {
+                         "date":  "2026-12-15",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  1337.88,
+                         "endMinute":  1364.63,
+                         "startText":  "22:17",
+                         "endText":  "22:44",
+                         "seconds":  1605
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  808,
+                         "endMinute":  815,
+                         "startText":  "13:28",
+                         "endText":  "13:35",
+                         "seconds":  420
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  826,
+                         "endMinute":  830,
+                         "startText":  "13:46",
+                         "endText":  "13:50",
+                         "seconds":  240
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  838,
+                         "endMinute":  842,
+                         "startText":  "13:58",
+                         "endText":  "14:02",
+                         "seconds":  240
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  968,
+                         "endMinute":  972,
+                         "startText":  "16:08",
+                         "endText":  "16:12",
+                         "seconds":  240
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  981,
+                         "endMinute":  985,
+                         "startText":  "16:21",
+                         "endText":  "16:25",
+                         "seconds":  240
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  989,
+                         "endMinute":  993,
+                         "startText":  "16:29",
+                         "endText":  "16:33",
+                         "seconds":  240
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  997,
+                         "endMinute":  1039,
+                         "startText":  "16:37",
+                         "endText":  "17:19",
+                         "seconds":  2520
+                     },
+                     {
+                         "date":  "2026-12-16",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  1131.77,
+                         "endMinute":  1137.1,
+                         "startText":  "18:51",
+                         "endText":  "18:57",
+                         "seconds":  320
+                     },
+                     {
+                         "date":  "2026-12-17",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  686.25,
+                         "endMinute":  690.35,
+                         "startText":  "11:26",
+                         "endText":  "11:30",
+                         "seconds":  246
+                     },
+                     {
+                         "date":  "2026-12-17",
+                         "id":  "8b5cbfc6-9afb-4892-993e-e9424a9d6555",
+                         "name":  "Phigros",
+                         "startMinute":  1170.33,
+                         "endMinute":  1176.37,
+                         "startText":  "19:30",
+                         "endText":  "19:36",
+                         "seconds":  362
+                     },
+                     {
+                         "date":  "2026-12-17",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  1176.4,
+                         "endMinute":  1204.72,
+                         "startText":  "19:36",
+                         "endText":  "20:04",
+                         "seconds":  1699
+                     },
+                     {
+                         "date":  "2026-12-17",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  1361.43,
+                         "endMinute":  1380.48,
+                         "startText":  "22:41",
+                         "endText":  "23:00",
+                         "seconds":  1143
+                     },
+                     {
+                         "date":  "2026-12-17",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  1381.75,
+                         "endMinute":  1407.67,
+                         "startText":  "23:01",
+                         "endText":  "23:27",
+                         "seconds":  1555
+                     },
+                     {
+                         "date":  "2026-12-18",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  819.23,
+                         "endMinute":  820.75,
+                         "startText":  "13:39",
+                         "endText":  "13:40",
+                         "seconds":  91
+                     },
+                     {
+                         "date":  "2026-12-18",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  1111,
+                         "endMinute":  1122,
+                         "startText":  "18:31",
+                         "endText":  "18:42",
+                         "seconds":  660
+                     },
+                     {
+                         "date":  "2026-12-18",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  1133,
+                         "endMinute":  1176,
+                         "startText":  "18:53",
+                         "endText":  "19:36",
+                         "seconds":  2580
+                     },
+                     {
+                         "date":  "2026-12-19",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  1080.6,
+                         "endMinute":  1086.07,
+                         "startText":  "18:00",
+                         "endText":  "18:06",
+                         "seconds":  328
+                     },
+                     {
+                         "date":  "2026-12-19",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  1099,
+                         "endMinute":  1122,
+                         "startText":  "18:19",
+                         "endText":  "18:42",
+                         "seconds":  1380
+                     },
+                     {
+                         "date":  "2026-12-19",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  1295.08,
+                         "endMinute":  1304.68,
+                         "startText":  "21:35",
+                         "endText":  "21:44",
+                         "seconds":  576
+                     },
+                     {
+                         "date":  "2026-12-19",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  1306.38,
+                         "endMinute":  1310.63,
+                         "startText":  "21:46",
+                         "endText":  "21:50",
+                         "seconds":  255
+                     },
+                     {
+                         "date":  "2026-12-19",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  1311.8,
+                         "endMinute":  1324.25,
+                         "startText":  "21:51",
+                         "endText":  "22:04",
+                         "seconds":  747
+                     },
+                     {
+                         "date":  "2026-12-20",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  383.55,
+                         "endMinute":  385.17,
+                         "startText":  "06:23",
+                         "endText":  "06:25",
+                         "seconds":  97
+                     },
+                     {
+                         "date":  "2026-12-20",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  1120,
+                         "endMinute":  1157,
+                         "startText":  "18:40",
+                         "endText":  "19:17",
+                         "seconds":  2220
+                     },
+                     {
+                         "date":  "2026-12-20",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  1155,
+                         "endMinute":  1209,
+                         "startText":  "19:15",
+                         "endText":  "20:09",
+                         "seconds":  3240
+                     },
+                     {
+                         "date":  "2026-12-20",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  1213,
+                         "endMinute":  1258,
+                         "startText":  "20:13",
+                         "endText":  "20:58",
+                         "seconds":  2700
+                     },
+                     {
+                         "date":  "2026-12-20",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  1262,
+                         "endMinute":  1292,
+                         "startText":  "21:02",
+                         "endText":  "21:32",
+                         "seconds":  1800
+                     },
+                     {
+                         "date":  "2026-12-20",
+                         "id":  "9035d7ac-a8f5-4c46-985e-745eeb7ecd8b",
+                         "name":  "CHUNITHM",
+                         "startMinute":  1299,
+                         "endMinute":  1351,
+                         "startText":  "21:39",
+                         "endText":  "22:31",
+                         "seconds":  3120
+                     },
+                     {
+                         "date":  "2026-12-20",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  1397,
+                         "endMinute":  1440,
+                         "startText":  "23:17",
+                         "endText":  "00:00",
+                         "seconds":  2580
+                     },
+                     {
+                         "date":  "2026-12-21",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  0,
+                         "endMinute":  1,
+                         "startText":  "00:00",
+                         "endText":  "00:01",
+                         "seconds":  60
+                     },
+                     {
+                         "date":  "2026-12-21",
+                         "id":  "dc0f4891-c9fa-42ff-9dc0-27ce8d0f0d56",
+                         "name":  "maimai",
+                         "startMinute":  36,
+                         "endMinute":  59,
+                         "startText":  "00:36",
+                         "endText":  "00:59",
+                         "seconds":  1380
+                     },
+                     {
+                         "date":  "2026-12-21",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  64.02,
+                         "endMinute":  83.82,
+                         "startText":  "01:04",
+                         "endText":  "01:23",
+                         "seconds":  1188
+                     },
+                     {
+                         "date":  "2026-12-21",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  110.15,
+                         "endMinute":  170.15,
+                         "startText":  "01:50",
+                         "endText":  "02:50",
+                         "seconds":  3600
+                     },
+                     {
+                         "date":  "2026-12-21",
+                         "id":  "bd4bf292-368e-4e00-bdbb-6dee05aff790",
+                         "name":  "osu!",
+                         "startMinute":  591.25,
+                         "endMinute":  630.68,
+                         "startText":  "09:51",
+                         "endText":  "10:30",
+                         "seconds":  2366
+                     },
+                     {
+                         "date":  "2026-12-21",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  685.67,
+                         "endMinute":  720.67,
+                         "startText":  "11:25",
+                         "endText":  "12:00",
+                         "seconds":  2100
+                     },
+                     {
+                         "date":  "2026-12-21",
+                         "id":  "1db2dfa2-f00a-4382-b586-e9cfa07b0a12",
+                         "name":  "雀魂麻将",
+                         "startMinute":  930.28,
+                         "endMinute":  945.28,
+                         "startText":  "15:30",
+                         "endText":  "15:45",
+                         "seconds":  900
                      }
                  ]
 }

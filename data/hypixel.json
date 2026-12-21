@@ -1,7 +1,7 @@
 ﻿{
     "schemaVersion":  2,
     "source":  "Hypixel Public API v2",
-    "updatedAt":  "2026-12-15T13:38:18.7273922Z",
+    "updatedAt":  "2026-12-21T15:47:33.0167330Z",
     "username":  "PIANOYMKF",
     "uuid":  "ca41a8bff49f406f8f739b04542df81c",
     "profile":  {
@@ -622,6 +622,10 @@
                             "retired":  false,
                             "hasStats":  false,
                             "modes":  [
+                                          {
+                                              "key":  "RAVENGARD_DUNGEON",
+                                              "name":  "Ravengard Dungeon Solo"
+                                          },
                                           {
                                               "key":  "RAVENGARD_DUNGEON_TRIO",
                                               "name":  "Ravengard Dungeon Trios"
