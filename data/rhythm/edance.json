@@ -12,15 +12,15 @@
                         "description":  "相邻两首成绩时间间隔不超过20分钟视为同一次游玩；每段最后一首向后延续4分钟。"
                     },
     "summary":  {
-                    "recordCount":  18,
-                    "sessionCount":  4,
-                    "totalPlaytimeSeconds":  4031,
-                    "totalDancePowerGain":  157,
+                    "recordCount":  21,
+                    "sessionCount":  5,
+                    "totalPlaytimeSeconds":  4969,
+                    "totalDancePowerGain":  182,
                     "maxScore":  1922000,
                     "maxCombo":  413,
                     "bestGrade":  "S",
                     "coverageStart":  "2026-07-04 17:33:19",
-                    "coverageEnd":  "2026-10-19 22:09:49"
+                    "coverageEnd":  "2026-12-18 10:46:50"
                 },
     "sessions":  [
                      {
@@ -46,6 +46,12 @@
                          "endLocal":  "2026-10-19 22:13:49",
                          "seconds":  891,
                          "tracks":  4
+                     },
+                     {
+                         "startLocal":  "2026-12-18 10:35:12",
+                         "endLocal":  "2026-12-18 10:50:50",
+                         "seconds":  938,
+                         "tracks":  3
                      }
                  ],
     "records":  [
@@ -345,6 +351,54 @@
                         "bpm":  140,
                         "stars":  6,
                         "sourceImage":  "IMG_7035.PNG"
+                    },
+                    {
+                        "id":  19,
+                        "playedAtLocal":  "2026-12-18 10:35:12",
+                        "grade":  "B",
+                        "dancePowerGain":  8,
+                        "score":  1263000,
+                        "combo":  268,
+                        "perfect":  210,
+                        "cool":  39,
+                        "good":  19,
+                        "miss":  18,
+                        "title":  "青鸟",
+                        "mode":  "疯狂",
+                        "bpm":  152,
+                        "stars":  3
+                    },
+                    {
+                        "id":  20,
+                        "playedAtLocal":  "2026-12-18 10:38:33",
+                        "grade":  "F",
+                        "dancePowerGain":  4,
+                        "score":  798000,
+                        "combo":  177,
+                        "perfect":  111,
+                        "cool":  45,
+                        "good":  21,
+                        "miss":  221,
+                        "title":  "風仁雷仁",
+                        "mode":  "疯狂",
+                        "bpm":  142,
+                        "stars":  7
+                    },
+                    {
+                        "id":  21,
+                        "playedAtLocal":  "2026-12-18 10:46:50",
+                        "grade":  "S",
+                        "dancePowerGain":  13,
+                        "score":  1885000,
+                        "combo":  380,
+                        "perfect":  369,
+                        "cool":  7,
+                        "good":  4,
+                        "miss":  11,
+                        "title":  "强风大背头",
+                        "mode":  "疯狂",
+                        "bpm":  135,
+                        "stars":  3
                     }
                 ]
 }
