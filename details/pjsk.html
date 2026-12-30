@@ -75,6 +75,19 @@ footer{color:var(--muted);padding:22px 0 42px;text-align:center}
   }
 }
 </style>
+<style id="ymkf-pjsk-b30-style">
+/* YMKF_PJSK_B30_V1 */
+.ymkf-b30-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 0}
+.ymkf-b30-label{font-size:13px;color:var(--muted);font-weight:700}
+.ymkf-b30-value{display:block;color:var(--cyan);font-size:clamp(34px,6vw,54px);line-height:1.18;margin-top:4px;font-variant-numeric:tabular-nums}
+.ymkf-b30-meta{text-align:right;color:var(--muted);font-size:14px}
+.ymkf-b30-meta b{color:var(--text);font-size:17px;font-variant-numeric:tabular-nums}
+.ymkf-b30-details summary{cursor:pointer;color:var(--cyan);font-weight:800;padding:8px 0}
+.ymkf-b30-details .tablewrap{margin-top:6px}
+.ymkf-b30-details table{min-width:620px}
+.ymkf-b30-details td{vertical-align:middle}
+@media(max-width:720px){.ymkf-b30-meta{text-align:left}.ymkf-b30-head{gap:8px}}
+</style>
 <!-- YMKF site icon hf26 -->
 <link rel="icon" href="../assets/playnite/favicon.ico?v=1.19.34" sizes="any">
 <link rel="shortcut icon" href="../assets/playnite/favicon.ico?v=1.19.34">
@@ -97,6 +110,8 @@ footer{color:var(--muted);padding:22px 0 42px;text-align:center}
   <nav class="tabs" id="tabs"></nav>
 
   <section class="view" data-view="overview">
+    <article class="panel"><h2>Best 30 · Rating</h2><div id="ymkfPjskB30" aria-live="polite"></div></article>
+
     <div class="grid2">
       <article class="panel"><h2>难度完成度</h2><div class="hint">每行两个难度，共三行；CLEAR 包含 FC / AP，FC 包含 AP。</div><div id="difficultyCards" class="difficulty-grid"></div></article>
       <article class="panel"><h2>账号与采集</h2><div class="hint">Haruki 公开 Suite 快照，不含登录凭据。</div><div id="profileBox"></div></article>
@@ -347,7 +362,52 @@ function distRows(items,max){
   max=Math.max(1,max||Math.max(...items.map(x=>Number(x.count||0))));
   return items.map(x=>`<div class="dist-row"><div class="dist-head"><div class="dist-name">${x.html||esc(x.label)}</div><div class="dist-count">${n(x.count)}</div></div><div class="bar"><i style="width:${Math.min(100,Number(x.count||0)/max*100)}%"></i></div></div>`).join('')
 }
+// YMKF_PJSK_B30_V1 · derived display only; no score changes.
+function ymkfPjskLevel(value){
+  const s=String(value??'').trim().replace(/＋/g,'+');
+  const m=/^(\d+(?:\.\d+)?)(\+)?$/.exec(s);
+  if(!m)return null;
+  const level=Number(m[1])+(m[2]?0.5:0);
+  return Number.isFinite(level)&&level>0?level:null;
+}
+function ymkfPjskB30(accounts,region){
+  const eligible=new Map();
+  const servers=region==='all'?['cn','jp']:[region];
+  const available=servers.filter(k=>isAccountAvailable(accounts[k]));
+  for(const server of available){
+    for(const r of accounts[server]?.music?.records||[]){
+      const status=String(r.status||'').toUpperCase();
+      if(status!=='AP'&&status!=='FC')continue;
+      const level=ymkfPjskLevel(r.playLevel);
+      const id=String(r.musicId??'').trim(),difficulty=String(r.difficulty??'').trim().toLowerCase();
+      if(level===null||!id||!difficulty)continue;
+      const rating=level-(status==='FC'?1:0);
+      const key=id+'|'+difficulty;
+      const candidate={...r,status,server:server.toUpperCase(),rating,level};
+      const old=eligible.get(key);
+      if(!old||rating>old.rating||(rating===old.rating&&(statusWeight(status)>statusWeight(old.status)||(status===old.status&&Number(r.highScore||0)>Number(old.highScore||0)))))eligible.set(key,candidate);
+    }
+  }
+  const rows=[...eligible.values()].sort((a,b)=>b.rating-a.rating||statusWeight(b.status)-statusWeight(a.status)||(Number(b.highScore)||0)-(Number(a.highScore)||0)||String(a.musicId).localeCompare(String(b.musicId),'en',{numeric:true})||String(a.difficulty).localeCompare(String(b.difficulty))).slice(0,30);
+  return {rows,count:rows.length,eligible:eligible.size,available,expected:servers.length,rating:rows.length?rows.reduce((sum,r)=>sum+r.rating,0)/rows.length:null};
+}
+function ymkfRenderPjskB30(){
+  const host=document.getElementById('ymkfPjskB30');
+  if(!host)return;
+  const result=ymkfPjskB30(ACCOUNT_DATA,activeRegion);
+  const label=activeRegion==='all'?'双服合并':regionName(activeRegion);
+  const ap=result.rows.filter(r=>r.status==='AP').length,fc=result.count-ap;
+  const incomplete=result.available.length<result.expected?' · 部分区服未同步或不可用':'';
+  const countLabel=result.count<30?'（不足 30 张，按实际数量平均）':'';
+  const rows=result.rows.map((r,i)=>({...r,rank:i+1}));
+  const headers=[['#','rank'],['歌曲','title',(v,r)=>musicTitleCell(v,r)],...(activeRegion==='all'?[['区服','server',v=>esc(v==='CN'?'国服':'日服')]]:[]),['难度 / 定数','difficulty',(v,r)=>'<span class="tag">'+esc(String(v).toUpperCase())+' '+esc(String(r.playLevel))+'</span>'],['状态','status',v=>statusTag(v)],['单曲 Rating','rating',v=>Number(v).toFixed(2)]];
+  const wasOpen=host.querySelector('details')?.open||false;
+  host.innerHTML='<div class="ymkf-b30-head"><div><div class="ymkf-b30-label">'+esc(label)+' · 自定义 B30 Rating</div><strong class="ymkf-b30-value">'+(result.rating===null?'—':result.rating.toFixed(2))+'</strong></div><div class="ymkf-b30-meta"><b>'+result.count+' / 30</b> 张谱面 · AP '+ap+' · FC '+fc+'<div class="muted">'+esc(countLabel+incomplete)+'</div></div></div><div class="hint">AP = 定数；FC = 定数 − 1；“+” = +0.5。仅统计 AP / FC，取最高 30 张谱面的平均值。</div>'+(result.count?'<details class="ymkf-b30-details"'+(wasOpen?' open':'')+'><summary>查看 B30 成绩明细</summary>'+table(headers,rows)+'</details>':'<div class="empty">暂无可计入 B30 的 AP / FC 成绩</div>');
+  if(result.count)hydrateJackets(host);
+}
+
 function renderOverview(){
+  ymkfRenderPjskB30();
   const dif=D.music?.difficulty||{};
   $('#difficultyCards').innerHTML=DIFF_ORDER.map(k=>difficultyTile(k,dif[k]||{})).join('');
 
